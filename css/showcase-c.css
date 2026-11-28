@@ -627,7 +627,10 @@ html.sc-js [data-reveal] { opacity: 0; transform: translateY(24px); }
 .lb-grid { display: grid; grid-template-columns: minmax(280px, 0.8fr) 1.45fr; gap: clamp(28px, 4vw, 64px); align-items: center; width: 100%; }
 .lb-copy .sc-lead { margin-bottom: clamp(18px, 3svh, 32px); }
 .lb-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.lb-step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid transparent; transition: background .45s, border-color .45s, opacity .45s; opacity: .62; }
+.lb-step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid transparent; transition: background .45s, border-color .45s; }
+/* waiting steps: number and title fade, the description stays readable (contrast) */
+.lb-step:not(.is-on) .lb-n, .lb-step:not(.is-on) h3 { opacity: .55; transition: opacity .45s; }
+.lb-step:not(.is-on) p { opacity: .85; transition: opacity .45s; }
 .lb-step h3 { font: 600 clamp(17px, 1.4vw, 20px)/1.2 var(--font-display); margin: 2px 0 4px; color: var(--sand); }
 .lb-step p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ash); }
 .lb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-display); color: var(--sand); border: 1px solid var(--line); transition: background .45s, border-color .45s, color .45s; }
