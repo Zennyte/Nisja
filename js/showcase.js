@@ -101,7 +101,17 @@
   document.addEventListener("click", function (e) { if (e.target.closest("a, button")) Sound.click(); });
 
   /* ================= smooth scroll ================= */
-  ScrollTrigger.config({ ignoreMobileResize: true });   // the phone toolbar sliding in/out must not re-measure the page mid-scroll
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  // lazy pictures and sections that set up on scroll change the page height after ScrollTrigger has measured;
+  // re-measure whenever the height really changes, so no scroll effect ends past (or short of) where it should
+  if (window.ResizeObserver) {
+    var lastH = 0, rh;
+    new ResizeObserver(function () {
+      var h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h; clearTimeout(rh); rh = setTimeout(function () { ScrollTrigger.refresh(); }, 200);
+    }).observe(document.body);
+  }   // the phone toolbar sliding in/out must not re-measure the page mid-scroll
   var lenis = null;
   if (!reduced && window.Lenis) {
     lenis = new Lenis({ lerp: 0.1 });
@@ -451,7 +461,7 @@
 
   /* ================= footer wordmark draws itself ================= */
   if (!reduced) {
-    gsap.fromTo("#sc-footer-mark", { "--draw": 1, "--dot": 0 }, { "--draw": 0, "--dot": 1, ease: "none", scrollTrigger: { trigger: ".sc-footer", start: "top bottom", end: "bottom bottom", scrub: true } });
+    gsap.fromTo("#sc-footer-mark", { "--draw": 1, "--dot": 0 }, { "--draw": 0, "--dot": 1, ease: "none", scrollTrigger: { trigger: ".sc-footer", start: "top bottom", end: "max", scrub: true } });   // "max": always finishes at the very bottom of the page
   }
 
   /* ================= contact form ================= */
