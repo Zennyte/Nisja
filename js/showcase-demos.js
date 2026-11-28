@@ -86,7 +86,7 @@
       if (curved) {
         var tall = window.innerHeight > window.innerWidth * 1.1;   // iPad upright: bigger cards so the strip fills the screen
         cw = Math.round(Math.min(640, Math.max(300, W * (tall ? 0.56 : 0.34))));
-        R = W * 0.58;
+        R = W * (tall ? 0.58 : 0.44);                                 // desktops: a deeper curve, the strip wraps around you
         var thE = Math.min(1.15, W / 2 / R);
         edgeScale = P / (P - R * (1 - Math.cos(thE)));
       } else {
