@@ -313,7 +313,7 @@
     });
     var big = $("sc-bigline");
     var bigSplit = SplitText.create(big, { type: "words", wordsClass: "word", aria: "none" });
-    gsap.to(bigSplit.words, { color: "#F5EFE6", ease: "none", stagger: 0.12, scrollTrigger: { trigger: big, start: "top 82%", end: "bottom 45%", scrub: true } });
+    gsap.to(bigSplit.words, { color: getComputedStyle(document.documentElement).getPropertyValue("--sand").trim() || "#F5EFE6", ease: "none", stagger: 0.12, scrollTrigger: { trigger: big, start: "top 82%", end: "bottom 45%", scrub: true } });
   }
   gsap.utils.toArray("[data-reveal]").forEach(function (el) {
     gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
