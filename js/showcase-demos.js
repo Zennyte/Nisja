@@ -101,7 +101,7 @@
       cards.forEach(function (c) { c.el.style.width = cw + "px"; c.el.style.height = ch + "px"; c.img.sizes = cw + "px"; });
       layout();
     }
-    var offset = 0, speed = reduced ? 0 : 30, vel = speed, hover = false, dragging = false, visible = true, centerIdx = -1, tween = null;
+    var offset = 0, speed = reduced ? 0 : 42, vel = speed, hover = false, dragging = false, visible = true, centerIdx = -1, tween = null;
     function layout() {
       if (!W) return;
       var best = 1e9;
