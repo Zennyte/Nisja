@@ -244,6 +244,7 @@
   var subjectField = document.querySelector('input[name="_subject"]');
   if (subjectField) subjectField.value = META[lang].subject;
 
+  document.documentElement.classList.remove("i18n-wait");
   var toggle = document.getElementById("lang-toggle");
   if (toggle) {
     toggle.textContent = META[lang].toggle;

@@ -12,7 +12,8 @@
   "use strict";
   var wrap = document.getElementById("zyra"), hero = document.querySelector(".sh");
   if (!wrap || !hero || !window.gsap) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { wrap.remove(); return; }
+  // reduced motion, or a slow / data-saver connection (html.lite): no desk intro, the page opens straight away
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("lite")) { wrap.remove(); return; }
   var root = document.documentElement, header = document.querySelector(".site-header");
   var T = (window.Nisja && window.Nisja.t) || function (sq) { return sq; };
   var hint = wrap.querySelector(".zy-hint"); if (hint) hint.textContent = T("Lëvizni poshtë", "Scroll down");
