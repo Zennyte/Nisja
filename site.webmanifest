@@ -4,8 +4,8 @@
   "description": "Faqe interneti moderne dhe logo për biznese.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#12100E",
-  "theme_color": "#12100E",
+  "background_color": "#0D0D0D",
+  "theme_color": "#0D0D0D",
   "icons": [
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }

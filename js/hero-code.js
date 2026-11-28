@@ -33,15 +33,14 @@
     return c;
   }
 
-  var cv = document.createElement("canvas"); cv.className = "sh-field"; cv.setAttribute("aria-hidden", "true");
-  hero.insertBefore(cv, hero.firstChild);
-  var ctx = cv.getContext("2d");
+  var cv = null, ctx = null;
   var lines = [], tints = [], CW = 7.8, cols = 0, rows = 0, W = 0, H = 0, dpr = 1;
   var t = null, scr = null, act = [], isAct = null;
   var mx = -9999, my = -9999, tx = -9999, ty = -9999, on = false, raf = 0, visible = true;
   var COL = [FG, AC, MU];
 
   function size() {
+    if (!cv) { cv = document.createElement("canvas"); cv.className = "sh-field"; cv.setAttribute("aria-hidden", "true"); hero.insertBefore(cv, hero.firstChild); ctx = cv.getContext("2d"); }
     var r = hero.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -90,16 +89,22 @@
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
 
   function start() {
-    lines = source(); tints = lines.map(tint); size();
-    hero.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var r = hero.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
-      if (!on) { mx = tx; my = ty; } on = true; kick();
-    }, { passive: true });
+    lines = source(); tints = lines.map(tint); size(); ready = true;
+    if (pending) { tx = mx = pending[0]; ty = my = pending[1]; on = true; kick(); }
     hero.addEventListener("pointerleave", function () { on = false; kick(); });
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }).observe(hero);
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 150); });
   }
-  // measure the monospace font once it is in (it is self-hosted)
-  (document.fonts && document.fonts.load ? document.fonts.load(FONT) : Promise.resolve()).then(start, start);
+  // nothing is set up until a mouse first moves over the hero: no font, no canvas work on page load
+  var ready = false, booting = false, pending = null;
+  hero.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (!ready) {
+      pending = [x, y];
+      if (!booting) { booting = true; (document.fonts && document.fonts.load ? document.fonts.load(FONT) : Promise.resolve()).then(start, start); }
+      return;
+    }
+    tx = x; ty = y; if (!on) { mx = tx; my = ty; } on = true; kick();
+  }, { passive: true });
 })();
