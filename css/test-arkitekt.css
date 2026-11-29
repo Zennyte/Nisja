@@ -1,0 +1,73 @@
+@font-face { font-family: "Fraunces"; src: url("../assets/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../assets/fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --paper: #F3EFE7; --ink: #1E1D1B; --ink2: #4A4740; --line: #2B2925; --guide: #B5AC9E; --clay: #8A5A3C; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--paper); color: var(--ink); }
+body { font: 400 16px/1.5 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.ak { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+.ak-art { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 63%; overflow: hidden; }   /* the drawing's own area */
+.ak-gl, .ak-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ak-gl { background: var(--paper); }
+.no-gl .ak-gl { background: var(--paper) url("../assets/arkitekt/photo-1200.webp") 50% 60% / cover no-repeat; }
+.ak-lines { pointer-events: none; }
+
+/* construction lines: guides first, then the building's edges, each drawn as a pencil stroke */
+.ak-lines path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.ak-g { stroke: var(--guide); stroke-width: .8; opacity: .8; }
+.ak-l { stroke: var(--line); stroke-width: 1.15; }
+.ak.play .ak-g { animation: akDraw .9s cubic-bezier(.6,0,.3,1) forwards; animation-delay: calc(.15s + var(--i) * .09s); }
+.ak.play .ak-l { animation: akDraw .55s cubic-bezier(.5,0,.3,1) forwards; animation-delay: calc(.7s + var(--i) * 7ms); }
+.ak.play .ak-lines { animation: akLinesOut 1.2s ease 4.4s forwards; }
+@keyframes akDraw { to { stroke-dashoffset: 0; } }
+@keyframes akLinesOut { to { opacity: 0; } }
+
+/* header and copy */
+.ak-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(18px, 3vw, 34px) clamp(20px, 4.4vw, 64px); }
+.ak-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+.ak-brand svg { width: 30px; height: 30px; }
+.ak-nav { display: flex; gap: clamp(18px, 2.6vw, 38px); }
+.ak-nav a { color: var(--ink2); text-decoration: none; font-size: 15px; }
+.ak-nav a:hover, .ak-nav a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+
+.ak-copy { position: absolute; left: clamp(20px, 4.4vw, 64px); top: 50%; transform: translateY(-50%); max-width: min(520px, 34vw); }
+.ak-title { font: 300 clamp(44px, 5.2vw, 88px)/.98 "Fraunces", Georgia, serif; font-variation-settings: "opsz" 144; letter-spacing: -.025em; }
+.ak-sub { margin-top: clamp(16px, 2.2vw, 26px); max-width: 34ch; color: var(--ink2); font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; }
+.ak-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(22px, 3vw, 36px); }
+.ak-btn { display: inline-block; padding: 14px 24px; border-radius: 2px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; font-size: 15px; }
+.ak-btn:hover, .ak-btn:focus-visible { background: var(--clay); }
+.ak-link { color: var(--ink); font-size: 15px; text-decoration: underline; text-decoration-color: rgba(30,29,27,.35); text-underline-offset: 5px; }
+.ak-link:hover { text-decoration-color: currentColor; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+
+/* the copy comes in once the drawing has started */
+.ak-copy > *, .ak-top { opacity: 0; transform: translateY(10px); }
+.ak.play .ak-top, .ak.play .ak-copy > * { animation: akIn .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.ak.play .ak-top { animation-delay: .2s; }
+.ak.play .ak-title { animation-delay: .5s; } .ak.play .ak-sub { animation-delay: .75s; } .ak.play .ak-cta { animation-delay: .95s; }
+@keyframes akIn { to { opacity: 1; transform: none; } }
+
+.ak-foot { position: absolute; left: 37%; padding-left: clamp(16px, 2vw, 28px); right: clamp(20px, 4.4vw, 64px); bottom: clamp(18px, 3vw, 32px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ak-cap { font-size: 13px; color: var(--ink2); background: rgba(243,239,231,.86); padding: 7px 12px; border-radius: 2px; }
+.ak-cap span { margin-left: 8px; color: var(--clay); }
+.ak-replay { font: 500 13px/1 "Figtree", sans-serif; color: var(--ink); background: rgba(243,239,231,.9); border: 1px solid rgba(30,29,27,.25);
+  padding: 9px 14px; border-radius: 2px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s; }
+.ak.done .ak-replay { opacity: 1; pointer-events: auto; }
+.ak-replay:hover { border-color: var(--ink); }
+
+@media (max-width: 760px) {
+  .ak-nav { display: none; }
+  .ak-art { top: auto; left: 0; width: auto; height: 54%; }   /* phones: the drawing takes the lower part of the screen */
+    .ak-copy { top: calc(72px + 1svh); transform: none; max-width: none; right: 20px; }
+  .ak-title { font-size: clamp(36px, 10.5vw, 52px); }
+  .ak-sub { font-size: 15.5px; }
+  .ak-cap { font-size: 12px; }
+  .ak-foot { left: 0; padding-left: 20px; right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-lines { display: none; }
+  .ak-copy > *, .ak-top { opacity: 1; transform: none; animation: none !important; }
+  .ak-replay { display: none; }
+}
