@@ -70,60 +70,13 @@
   steps.forEach(function (s) { io.observe(s); });
 })();
 
-/* ---------- Phones: projects as story cards, built from the carousel's own slides ---------- */
+
+/* ---------- Carousel hint: fades after the first drag or arrow tap ---------- */
 (function () {
   "use strict";
-  var box = document.getElementById("nkStories"), wrap = document.querySelector(".sp-3d-wrap");
-  if (!box || !wrap) return;
-  var src = Array.prototype.filter.call(document.querySelectorAll("#projectsSplide .splide__slide"), function (s) { return !s.classList.contains("splide__slide--clone"); });
-  if (!src.length) return;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 5000;
-  var bars = box.querySelector(".nk-st-bars"), stage = box.querySelector(".nk-st-stage"), live = box.querySelector(".nk-st-live");
-  var items = src.map(function (s) {
-    var img = s.querySelector("img"), t = function (c) { var e = s.querySelector(c); return e ? e.textContent.trim() : ""; };
-    var el = document.createElement("div"); el.className = "nk-st-slide";
-    el.innerHTML = '<img alt="" decoding="async" loading="lazy"><div class="nk-st-info"><span class="nk-st-num"></span><strong class="nk-st-name"></strong><span class="nk-st-loc"></span></div>';
-    var im = el.querySelector("img"); im.src = img.getAttribute("src"); im.alt = img.alt || "";
-    el.querySelector(".nk-st-num").textContent = t(".sp-num"); el.querySelector(".nk-st-name").textContent = t(".sp-name"); el.querySelector(".nk-st-loc").textContent = t(".sp-loc");
-    stage.appendChild(el);
-    var b = document.createElement("span"); b.className = "nk-st-bar"; b.appendChild(document.createElement("i")); bars.appendChild(b);
-    return { el: el, bar: b, name: t(".sp-name") };
-  });
-  box.style.setProperty("--nk-st-dur", DUR / 1000 + "s");
-  box.hidden = false; wrap.classList.add("has-stories");
-  var cur = -1;
-  function go(i) {
-    i = (i + items.length) % items.length;
-    items.forEach(function (it, k) {
-      it.el.classList.toggle("on", k === i);
-      it.bar.classList.toggle("done", k < i);
-      it.bar.classList.remove("on");
-    });
-    void items[i].bar.offsetWidth;                                   // restart the bar's fill
-    if (!reduced) items[i].bar.classList.add("on"); else items[i].bar.classList.add("done");
-    live.textContent = items[i].name + ", " + (i + 1) + " / " + items.length;
-    cur = i;
-  }
-  // the active bar's fill finishing moves on to the next project
-  bars.addEventListener("animationend", function (e) { if (e.target.parentNode === items[cur].bar) go(cur + 1); });
-
-  // tap left/right to go back/forward; press and hold to pause; swipe sideways to change
-  var downAt = 0, sx = 0, sy = 0;
-  function down(e) { downAt = Date.now(); sx = e.clientX; sy = e.clientY; box.classList.add("paused"); }
-  function up(dir) { return function (e) {
-    var held = Date.now() - downAt, dx = e.clientX - sx, dy = e.clientY - sy;
-    box.classList.remove("paused");
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));   // swipe
-    else if (held < 280 && Math.abs(dy) < 12) go(cur + dir);                              // tap
-  }; }
-  [[".nk-st-prev", -1], [".nk-st-next", 1]].forEach(function (p) {
-    var b = box.querySelector(p[0]);
-    b.addEventListener("pointerdown", down);
-    b.addEventListener("pointerup", up(p[1]));
-    b.addEventListener("pointercancel", function () { box.classList.remove("paused"); });
-    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(cur + p[1]); } });
-  });
-  // no playing while it is off screen
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { box.classList.toggle("paused", !es[0].isIntersecting); }, { threshold: 0.35 }).observe(box);
-  go(0);
+  var hint = document.getElementById("spHint"), root = document.getElementById("projectsSplide");
+  if (!hint || !root) return;
+  function gone() { hint.classList.add("gone"); }
+  root.addEventListener("pointerdown", gone, { once: true });
+  ["spPrev", "spNext"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", gone, { once: true }); });
 })();

@@ -15,7 +15,7 @@
     var portrait = H > W, fx = 0.5, fy = 0.6;
     var x0 = Math.min(Math.max(fx - w / 2, 0), 1 - w), y0 = Math.min(Math.max(fy - h / 2, 0), 1 - h);
     rect = [x0, y0, w, h];
-    feather = [0, 0, 0, 0];   // full-bleed hero: no inner edges
+    feather = window.innerWidth > 900 ? [0.3, 0, 0, 0] : [0, 0, 0, 0];   // larger screens: the left edge fades into the dark side
     svg.setAttribute("viewBox", [x0 * 1280, y0 * 1280, w * 1280, h * 1280].map(function (v) { return v.toFixed(2); }).join(" "));
     if (gl) {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);

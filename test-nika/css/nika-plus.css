@@ -129,38 +129,11 @@
 /* the projects section hid its overflow, which switches off sticky positioning inside it; clip looks the same and keeps the viewfinder in place */
 @supports (overflow: clip) { #projects { overflow: clip; } }
 
-/* ===== Phones: the projects as full-width story cards (the 3D carousel stays on larger screens) ===== */
-.nk-stories[hidden] { display: none !important; }
-@media (min-width: 701px) { .nk-stories { display: none !important; } }
-@media (max-width: 700px) {
-  .sp-3d-wrap.has-stories { display: none; }
-  .nk-stories { position: relative; margin: 2rem 16px 1.6rem; aspect-ratio: 4 / 5; max-height: 78svh; overflow: hidden; border-radius: 4px; background: #111;
-    box-shadow: 0 24px 60px -24px rgba(0,0,0,.8); -webkit-user-select: none; user-select: none; touch-action: pan-y; }
-}
-.nk-st-bars { position: absolute; z-index: 4; top: 12px; left: 12px; right: 12px; display: flex; gap: 5px; }
-.nk-st-bar { flex: 1; height: 2px; background: rgba(245,242,238,.28); overflow: hidden; border-radius: 2px; }
-.nk-st-bar i { display: block; height: 100%; background: var(--white); transform: scaleX(0); transform-origin: left; }
-.nk-st-bar.done i { transform: scaleX(1); }
-.nk-st-bar.on i { animation: nkStBar var(--nk-st-dur, 5s) linear forwards; }
-.nk-stories.paused .nk-st-bar.on i, .nk-stories.paused .nk-st-slide.on img { animation-play-state: paused; }
-@keyframes nkStBar { to { transform: scaleX(1); } }
-.nk-st-stage { position: absolute; inset: 0; }
-.nk-st-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
-.nk-st-slide.on { opacity: 1; z-index: 1; }
-.nk-st-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.nk-st-slide.on img { animation: nkStZoom calc(var(--nk-st-dur, 5s) + .8s) ease-out forwards; }   /* a slow push-in while it is shown */
-@keyframes nkStZoom { from { transform: scale(1.1); } to { transform: scale(1); } }
-.nk-st-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 18%, transparent 52%, rgba(0,0,0,.82) 100%); }
-.nk-st-info { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 22px; display: grid; gap: 8px; }
-.nk-st-num { font: 400 12px/1 var(--font-body); letter-spacing: .16em; color: var(--gold); }
-.nk-st-name { font: 300 clamp(34px, 10vw, 44px)/1.02 var(--font-display); color: var(--white); text-shadow: 0 2px 18px rgba(0,0,0,.55); }
-.nk-st-loc { font: 300 14px/1.3 var(--font-body); letter-spacing: .04em; color: rgba(245,242,238,.78); }
-.nk-st-slide.on .nk-st-info > * { animation: nkStIn .8s cubic-bezier(.2,.7,.2,1) both; }
-.nk-st-slide.on .nk-st-name { animation-delay: .08s; } .nk-st-slide.on .nk-st-loc { animation-delay: .16s; }
-@keyframes nkStIn { from { opacity: 0; transform: translateY(14px); } }
-.nk-st-tap { all: unset; position: absolute; z-index: 3; top: 26px; bottom: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.nk-st-prev { left: 0; width: 34%; }
-.nk-st-next { right: 0; width: 66%; }
-.nk-st-tap:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
-.nk-st-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (prefers-reduced-motion: reduce) { .nk-st-slide.on img, .nk-st-slide.on .nk-st-info > * { animation: none; } .nk-st-slide { transition: none; } }
+
+/* ===== Carousel: a small "Shtyje" swipe hint under the pictures, gone after the first drag or arrow tap ===== */
+.sp-hint { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 0; color: var(--gold);
+  font: 400 12px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; transition: opacity .6s; }
+.sp-hint svg { width: 40px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; animation: spNudge 2.2s ease-in-out infinite; }
+@keyframes spNudge { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+.sp-hint.gone { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .sp-hint svg { animation: none; } }

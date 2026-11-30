@@ -1,5 +1,8 @@
 /* Nika hero: the house drawn on the studio's dark ground, then washed in as the real render */
 .hero-art { position: absolute; inset: 0; z-index: 1; background: #151515; overflow: hidden; }
+#hero { background: #151515; }
+/* larger screens: the house is drawn on the right; the left stays dark for the headline, with a soft drawn edge between */
+@media (min-width: 901px) { .hero-art { left: 36%; } }
 .hd-gl, .hd-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .no-gl .hd-gl { background: #151515 url("../../assets/arkitekt/photo-1200.webp") 50% 60% / cover no-repeat; }
 .hd-lines { pointer-events: none; }
