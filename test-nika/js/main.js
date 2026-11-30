@@ -343,12 +343,13 @@ if (hamburger && mobileNav) {
     speed:      1700,                                  // slow, slider-like glide
     easing:     'cubic-bezier(0.45, 0, 0.25, 1)',
     drag:       true,
-    // drifts on its own; stops while someone hovers, touches or tabs into it (and for reduced motion)
-    autoplay:      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    interval:      3600,
-    pauseOnHover:  true,
-    pauseOnFocus:  true,
-    resetProgress: false,
+    // a continuous, slow drift (Splide AutoScroll); stops while someone hovers, touches or tabs into it
+    autoScroll: {
+      speed:        0.45,
+      pauseOnHover: true,
+      pauseOnFocus: true,
+      autoStart:    !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    },
     breakpoints: {
       900: {
         perPage: 2,
@@ -459,13 +460,24 @@ if (hamburger && mobileNav) {
     var carouselObs = new IntersectionObserver(function(entries){
       carouselVisible = entries[0].isIntersecting;
       if (carouselVisible) scheduleFor(180);
-      var ap = splide.Components && splide.Components.Autoplay;   // no drifting while it is off screen
-      if (ap && splide.options.autoplay) { if (carouselVisible) ap.play(); else ap.pause(); }
+      var as = splide.Components && splide.Components.AutoScroll;   // no drifting while it is off screen
+      if (as && !reducedCar) { if (carouselVisible) { as.play(); drift(); } else as.pause(); }
     }, { threshold: 0.01 });
     carouselObs.observe(root);
   }
 
-  splide.mount();
+  // while it drifts, the concave curve is recalculated every frame
+  var reducedCar = window.matchMedia('(prefers-reduced-motion: reduce)').matches, driftRaf = 0;
+  function drift() {
+    if (driftRaf || reducedCar) return;
+    (function frame() {
+      if (!carouselVisible) { driftRaf = 0; return; }
+      updateRotation(); driftRaf = requestAnimationFrame(frame);
+    })();
+  }
+  splide.on('mounted', drift);
+
+  splide.mount(window.splide && window.splide.Extensions ? window.splide.Extensions : {});
 
   // Wire custom arrow buttons
   var prevBtn = document.getElementById('spPrev');
@@ -478,7 +490,8 @@ if (hamburger && mobileNav) {
   if (prevBtn) prevBtn.addEventListener('click', function () { quickGo('<'); });
   if (nextBtn) nextBtn.addEventListener('click', function () { quickGo('>'); });
   // touching the carousel pauses the drift too (hover does not exist on phones)
-  root.addEventListener('touchstart', function () { var ap = splide.Components.Autoplay; if (ap) ap.pause(); }, { passive: true });
+  root.addEventListener('touchstart', function () { var as = splide.Components.AutoScroll; if (as) as.pause(); }, { passive: true });
+  root.addEventListener('touchend', function () { setTimeout(function () { var as = splide.Components.AutoScroll; if (as && !reducedCar && carouselVisible) as.play(); }, 2500); }, { passive: true });
 }());
 
 // ── About SVG line-drawing animation ──

@@ -82,3 +82,24 @@
   window.addEventListener("scroll", kick, { passive: true });
   window.addEventListener("resize", function () { measure(); last = -1; kick(); });
 })();
+
+/* ---------- Mbikëqyrje: the step in the middle of the screen sets the viewfinder ---------- */
+(function () {
+  "use strict";
+  var sv = document.getElementById("sv"); if (!sv) return;
+  var steps = Array.prototype.slice.call(sv.querySelectorAll(".sv-step")), shots = Array.prototype.slice.call(sv.querySelectorAll(".sv-shot"));
+  var hud = sv.querySelector(".sv-hud-n"), frame = sv.querySelector(".sv-frame"), cur = 0;
+  function setH() { frame.style.setProperty("--sv-h", (frame.clientHeight - 2) + "px"); }
+  setH(); window.addEventListener("resize", setH);
+  function show(i) {
+    if (i === cur) return;
+    shots.forEach(function (s, k) { s.classList.toggle("was", k === cur); s.classList.toggle("on", k === i); });
+    steps.forEach(function (s, k) { s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); });
+    hud.textContent = "0" + (i + 1); cur = i;
+  }
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) show(steps.indexOf(e.target)); });
+  }, { rootMargin: "-48% 0px -48% 0px" });
+  steps.forEach(function (s) { io.observe(s); });
+})();
