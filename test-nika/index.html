@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="vendor/splide-core.min.css">
 <link rel="stylesheet" href="css/style.css?v=39">
 <link rel="stylesheet" href="css/hero-draw.css">
+<link rel="stylesheet" href="css/nika-plus.css">
 </head>
 <body>
 
@@ -82,56 +83,55 @@
     <p>Çdo projekt është një dialog unik mes peizazhit, vizionit të klientit dhe përkushtimit tonë për një formë arkitekturore të qëndrueshme.</p>
   </div>
 
-  <!-- GRID: 4 projects
-       ─────────────────────────────────────────────────────
-       To add images: set src="" to your filename, e.g.
-         src="project-norway.jpg"
-       Images auto-fill each card with object-fit: cover.
-       Any image size or ratio works — no overflow possible.
-       ───────────────────────────────────────────────────── -->
-  <div class="projects-grid">
-
-  <div class="project-card">
-    <img class="project-visual" src="images/9 (2).webp" alt="Shtëpi private familjare" loading="lazy" decoding="async"/>
-    <div class="project-category">Shtëpi</div>
-    <div class="project-info">
-      <div class="project-num">01 / Fushëveprimi</div>
-      <div class="project-name">Banimi Individual</div>
-      <div class="project-loc">Shtëpi private dhe hapësira familjare</div>
-    </div>
+  <!-- PROJECT INDEX: four fields of work; hover or focus shows the project, a click opens it large -->
+  <div class="pi" id="projIndex">
+    <ol class="pi-list">
+      <li class="pi-item">
+        <button class="pi-row" type="button" data-i="0" aria-haspopup="dialog">
+          <span class="pi-n">01</span>
+          <span class="pi-text"><span class="pi-name">Banimi Individual</span><span class="pi-desc">Shtëpi private dhe hapësira familjare</span></span>
+          <span class="pi-cat">Shtëpi</span>
+          <img class="pi-thumb" src="images/sm/V2-4.webp" alt="" loading="lazy" decoding="async"/>
+        </button>
+      </li>
+      <li class="pi-item">
+        <button class="pi-row" type="button" data-i="1" aria-haspopup="dialog">
+          <span class="pi-n">02</span>
+          <span class="pi-text"><span class="pi-name">Banimi Urban</span><span class="pi-desc">Apartamente, organizim hapësinor dhe interior</span></span>
+          <span class="pi-cat">Banesa</span>
+          <img class="pi-thumb" src="images/sm/Scene-5_upscale01.webp" alt="" loading="lazy" decoding="async"/>
+        </button>
+      </li>
+      <li class="pi-item">
+        <button class="pi-row" type="button" data-i="2" aria-haspopup="dialog">
+          <span class="pi-n">03</span>
+          <span class="pi-text"><span class="pi-name">Hapësira Afariste</span><span class="pi-desc">Ambiente pune, shërbimi dhe tregtie</span></span>
+          <span class="pi-cat">Biznese</span>
+          <img class="pi-thumb" src="images/sm/F.B.-2025---1-3.webp" alt="" loading="lazy" decoding="async"/>
+        </button>
+      </li>
+      <li class="pi-item">
+        <button class="pi-row" type="button" data-i="3" aria-haspopup="dialog">
+          <span class="pi-n">04</span>
+          <span class="pi-text"><span class="pi-name">Rikthim dhe Përshtatje</span><span class="pi-desc">Renovim, përmirësim dhe transformim i hapësirave ekzistuese</span></span>
+          <span class="pi-cat">Renovime</span>
+          <img class="pi-thumb" src="images/sm/F.S.-pas-renovimit-1.webp" alt="" loading="lazy" decoding="async"/>
+        </button>
+      </li>
+    </ol>
+    <figure class="pi-preview" aria-hidden="true">
+        <img class="pi-shot on" src="images/sm/V2-4.webp" alt="Vilë familjare me dy kate dhe garazh" loading="lazy" decoding="async" data-i="0"/>
+        <img class="pi-shot" src="images/sm/Scene-5_upscale01.webp" alt="Ndërtesë banimi me lokale në përdhese, natën" loading="lazy" decoding="async" data-i="1"/>
+        <img class="pi-shot" src="images/sm/F.B.-2025---1-3.webp" alt="Hapësirë komerciale dhe afariste" loading="lazy" decoding="async" data-i="2"/>
+        <img class="pi-shot" src="images/sm/F.S.-pas-renovimit-1.webp" alt="Shtëpi pas renovimit, me pishinë dhe tendë për makina" loading="lazy" decoding="async" data-i="3"/>
+      <figcaption class="pi-cap"><span class="pi-cap-n">01</span> / 04</figcaption>
+    </figure>
   </div>
-
-  <div class="project-card">
-    <img class="project-visual" src="images/E.D. 2025 (5).webp" alt="Projektim banesor dhe interior" loading="lazy" decoding="async"/>
-    <div class="project-category">Banesa</div>
-    <div class="project-info">
-      <div class="project-num">02 / Fushëveprimi</div>
-      <div class="project-name">Banimi Urban</div>
-      <div class="project-loc">Apartamente, organizim hapësinor dhe interior</div>
-    </div>
-  </div>
-
-  <div class="project-card">
-    <img class="project-visual" src="images/F.B. 2025 - 1 (3).webp" alt="Hapësirë komerciale dhe afariste" loading="lazy" decoding="async"/>
-    <div class="project-category">Biznese</div>
-    <div class="project-info">
-      <div class="project-num">03 / Fushëveprimi</div>
-      <div class="project-name">Hapësira Afariste</div>
-      <div class="project-loc">Ambiente pune, shërbimi dhe tregtie</div>
-    </div>
-  </div>
-
-  <div class="project-card">
-    <img class="project-visual" src="images/9 (2).webp" alt="Renovim dhe transformim hapësire" loading="lazy" decoding="async"/>
-    <div class="project-category">Renovime</div>
-    <div class="project-info">
-      <div class="project-num">04 / Fushëveprimi</div>
-      <div class="project-name">Rikthim dhe Përshtatje</div>
-      <div class="project-loc">Renovim, përmirësim dhe transformim i hapësirave ekzistuese</div>
-    </div>
-  </div>
-
-</div><!-- /projects-grid -->
+  <dialog class="pi-dialog" id="piDialog" aria-label="Projekti">
+    <img class="pi-dlg-img" src="" alt=""/>
+    <div class="pi-dlg-text"><span class="pi-dlg-cat"></span><h3 class="pi-dlg-name"></h3><p class="pi-dlg-desc"></p></div>
+    <button class="pi-dlg-close" type="button" aria-label="Mbyll">×</button>
+  </dialog>
 
 
 
@@ -140,7 +140,7 @@
       <div class="supervision-main">
         <img src="images/F.B. 2025 - 1 (3).webp" alt="Mbikëqyrje profesionale e punimeve në objekt" loading="lazy" decoding="async"/>
       </div>
-      <div class="supervision-thumbs" role="list">
+      <div class="supervision-thumbs">
         <button class="supervision-thumb active" type="button" data-src="images/F.B. 2025 v1 (2).webp" data-alt="Mbikëqyrje profesionale e punimeve në objekt" aria-label="Shfaq mbikëqyrjen në objekt"><img src="images/F.B. 2025 v1 (2).webp" alt="" loading="lazy" decoding="async"/></button>
         <button class="supervision-thumb" type="button" data-src="images/V.D. 2025 (12).png" data-alt="Kontroll cilësie gjatë realizimit të projektit" aria-label="Shfaq kontrollin e cilësisë"><img src="images/V.D. 2025 (12).png" alt="" loading="lazy" decoding="async"/></button>
         <button class="supervision-thumb" type="button" data-src="images/Sh.S. 2025 (7).webp" data-alt="Koordinim i detajeve arkitektonike në ndërtim" aria-label="Shfaq koordinimin e detajeve"><img src="images/Sh.S. 2025 (7).webp" alt="" loading="lazy" decoding="async"/></button>
@@ -192,7 +192,7 @@
       <div class="supervision-main">
         <img src="images/Sh.S. 2025 (3).webp" alt="Kontroll cilësie gjatë realizimit të projektit" loading="lazy" decoding="async"/>
       </div>
-      <div class="supervision-thumbs" role="list">
+      <div class="supervision-thumbs">
         <button class="supervision-thumb active" type="button" data-src="images/V.D. 2025 (12).png" data-alt="Kontroll cilësie gjatë realizimit të projektit" aria-label="Shfaq kontrollin e cilësisë"><img src="images/V.D. 2025 (12).png" alt="" loading="lazy" decoding="async"/></button>
         <button class="supervision-thumb" type="button" data-src="images/Sh.S. 2025 (7).webp" data-alt="Koordinim i detajeve arkitektonike në ndërtim" aria-label="Shfaq koordinimin e detajeve"><img src="images/Sh.S. 2025 (7).webp" alt="" loading="lazy" decoding="async"/></button>
         <button class="supervision-thumb" type="button" data-src="images/F.B. 2025 v1 (2).webp" data-alt="Mbikëqyrje profesionale e punimeve në objekt" aria-label="Shfaq mbikëqyrjen në objekt"><img src="images/F.B. 2025 v1 (2).webp" alt="" loading="lazy" decoding="async"/></button>
@@ -245,9 +245,9 @@
   <div class="sp-3d-wrap">
     <div id="projectsSplide" class="splide" role="group" aria-label="Architecture projects">
       <div class="splide__track">
-        <ul class="splide__list">
+        <div class="splide__list">
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/Ndue Lazri_V2 (2).webp" alt="The Obsidian House" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -257,9 +257,9 @@
                 <span class="sp-loc">Montenegro Coast</span>
               </div>
             </div>
-          </li>
+          </div>
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/V.D. 2025 (1).webp" alt="Forest Pavilion" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -269,9 +269,9 @@
                 <span class="sp-loc">Swiss Alps, Verbier</span>
               </div>
             </div>
-          </li>
+          </div>
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/V2 (4).webp" alt="Cascade Villa" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -281,9 +281,9 @@
                 <span class="sp-loc">Adriatic Sea, Croatia</span>
               </div>
             </div>
-          </li>
+          </div>
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/Sh.S. 2025 (3).webp" alt="Arid House" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -293,9 +293,9 @@
                 <span class="sp-loc">Marrakech, Morocco</span>
               </div>
             </div>
-          </li>
+          </div>
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/F.S. pas renovimit (1).webp" alt="Lakeshore Tower" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -305,9 +305,9 @@
                 <span class="sp-loc">Lake Como, Italy</span>
               </div>
             </div>
-          </li>
+          </div>
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/Scene 5_upscale01.webp" alt="The Amber House" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -317,9 +317,9 @@
                 <span class="sp-loc">Alentejo, Portugal</span>
               </div>
             </div>
-          </li>
+          </div>
 
-          <li class="splide__slide">
+          <div class="splide__slide">
             <div class="sp-card">
               <img class="sp-img" src="images/25.05Scene 1_1.webp" alt="Ridge House" loading="lazy" decoding="async"/>
               <div class="sp-overlay"></div>
@@ -329,9 +329,9 @@
                 <span class="sp-loc">Kotor, Montenegro</span>
               </div>
             </div>
-          </li>
+          </div>
 
-        </ul>
+        </div>
       </div>
     </div><!-- /projectsSplide -->
 
@@ -388,6 +388,15 @@
       <text id="nika-compass-text" x="360" y="464" text-anchor="middle" font-size="10" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.6">N</text>
       <line id="nika-compass-north" x1="360" y1="449" x2="360" y2="444" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
     </svg>
+    <!-- plan to built: the render appears room by room inside the plan, then the plan opens into the whole house -->
+    <div class="ab-built" aria-hidden="true">
+      <img class="ab-room ab-r1" src="images/sm/25.05Scene-1_1.webp" alt="" decoding="async"/>
+      <img class="ab-room ab-r2" src="images/sm/25.05Scene-1_1.webp" alt="" decoding="async"/>
+      <img class="ab-room ab-r3" src="images/sm/25.05Scene-1_1.webp" alt="" decoding="async"/>
+      <img class="ab-room ab-r4" src="images/sm/25.05Scene-1_1.webp" alt="" decoding="async"/>
+      <img class="ab-full" src="images/sm/25.05Scene-1_1.webp" alt="" decoding="async"/>
+    </div>
+    <div class="ab-stage" aria-hidden="true"><span class="ab-st on">Plani</span><span class="ab-st">Hapësirat</span><span class="ab-st">E ndërtuar</span></div>
   </div>
   <div class="about-text">
     <div class="section-tag">Rreth Nesh</div>
@@ -449,6 +458,13 @@
       <div class="ci-val contact-schedule-extra">Shtune<br/>09:00 – 15:00</div>
     </div>
   </div>
+  <!-- social profiles: the three links are waiting for Nika's real profile addresses -->
+  <div class="nk-social" aria-label="Rrjetet sociale">
+    <span class="nk-social-label">Na ndiqni</span>
+    <a class="nk-soc" href="#" data-todo="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a>
+    <a class="nk-soc" href="#" data-todo="facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21z" fill="currentColor"/></svg><span>Facebook</span></a>
+    <a class="nk-soc" href="#" data-todo="tiktok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.4c0 6.6-7.2 8.7-10.1 4-1.9-3-.7-8.4 5.4-8.6v2.8c-.5.1-1 .2-1.4.4-1.4.5-2.2 1.4-2 3 .4 3 6 3.9 5.5-2V3h2.6z" fill="currentColor"/></svg><span>TikTok</span></a>
+  </div>
 </section>
 
 <!-- ══ FOOTER ══ -->
@@ -461,5 +477,6 @@
 <script src="vendor/splide.min.js" defer></script>
 <script src="js/main.js?v=11" defer></script>
 <script src="js/hero-draw.js" defer></script>
+<script src="js/nika-plus.js" defer></script>
 </body>
 </html>

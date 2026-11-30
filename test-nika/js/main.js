@@ -340,9 +340,15 @@ if (hamburger && mobileNav) {
     trimSpace:  false,
     arrows:     false,
     pagination: false,
-    speed:      620,
-    easing:     'cubic-bezier(0.25, 1, 0.5, 1)',
+    speed:      1700,                                  // slow, slider-like glide
+    easing:     'cubic-bezier(0.45, 0, 0.25, 1)',
     drag:       true,
+    // drifts on its own; stops while someone hovers, touches or tabs into it (and for reduced motion)
+    autoplay:      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    interval:      3600,
+    pauseOnHover:  true,
+    pauseOnFocus:  true,
+    resetProgress: false,
     breakpoints: {
       900: {
         perPage: 2,
@@ -353,15 +359,15 @@ if (hamburger && mobileNav) {
         perPage: 1,
         gap:     '0.8rem',
         padding: { left: '13vw', right: '13vw' },
-        speed:   820,
-        easing:  'cubic-bezier(0.22, 1, 0.36, 1)',
+        speed:   1700,
+        easing:  'cubic-bezier(0.45, 0, 0.25, 1)',
       },
       480: {
         perPage: 1,
         gap:     '0.65rem',
         padding: { left: '11vw', right: '11vw' },
-        speed:   820,
-        easing:  'cubic-bezier(0.22, 1, 0.36, 1)',
+        speed:   1700,
+        easing:  'cubic-bezier(0.45, 0, 0.25, 1)',
       },
     },
   });
@@ -453,6 +459,8 @@ if (hamburger && mobileNav) {
     var carouselObs = new IntersectionObserver(function(entries){
       carouselVisible = entries[0].isIntersecting;
       if (carouselVisible) scheduleFor(180);
+      var ap = splide.Components && splide.Components.Autoplay;   // no drifting while it is off screen
+      if (ap && splide.options.autoplay) { if (carouselVisible) ap.play(); else ap.pause(); }
     }, { threshold: 0.01 });
     carouselObs.observe(root);
   }
@@ -462,8 +470,15 @@ if (hamburger && mobileNav) {
   // Wire custom arrow buttons
   var prevBtn = document.getElementById('spPrev');
   var nextBtn = document.getElementById('spNext');
-  if (prevBtn) prevBtn.addEventListener('click', function () { splide.go('<'); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { splide.go('>'); });
+  // a click should answer quickly, the drift stays slow
+  function quickGo(dir) {
+    var slow = splide.options.speed; splide.options = { speed: 650 };
+    splide.go(dir); splide.once('moved', function () { splide.options = { speed: slow }; });
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function () { quickGo('<'); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { quickGo('>'); });
+  // touching the carousel pauses the drift too (hover does not exist on phones)
+  root.addEventListener('touchstart', function () { var ap = splide.Components.Autoplay; if (ap) ap.pause(); }, { passive: true });
 }());
 
 // ── About SVG line-drawing animation ──
