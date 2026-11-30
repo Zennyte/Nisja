@@ -137,6 +137,7 @@
 
   <!-- SUPERVISION: on site with the architect. A viewfinder over the renders changes as you scroll through the inspection steps -->
   <div class="sv" id="sv" aria-labelledby="svTitle">
+   <div class="sv-stage" id="svStage">
     <div class="sv-head">
       <div class="section-tag">Mbikëqyrje</div>
       <h2 id="svTitle">Nga projekti <em>në kantier</em></h2>
@@ -172,6 +173,11 @@
         </li>
       </ol>
     </div>
+    <div class="sv-dots" role="tablist" aria-label="Hapat e mbikëqyrjes">
+      <button class="sv-dot-b on" type="button" role="tab" aria-selected="true" data-i="0">01</button><button class="sv-dot-b" type="button" role="tab" aria-selected="false" data-i="1">02</button><button class="sv-dot-b" type="button" role="tab" aria-selected="false" data-i="2">03</button><button class="sv-dot-b" type="button" role="tab" aria-selected="false" data-i="3">04</button>
+      <span class="sv-hint" aria-hidden="true">Lëvizni për hapin tjetër</span>
+    </div>
+   </div>
     <div class="sv-ruler" aria-label="Mbikëqyrja në shifra">
         <div class="sv-cell"><span class="stat-num sv-num" data-count="25" data-suffix="+">0+</span><span class="sv-lab">Projekte të mbikëqyrura</span></div>
         <div class="sv-cell"><span class="stat-num sv-num" data-count="320" data-suffix="">0</span><span class="sv-lab">Hapësira m²</span></div>

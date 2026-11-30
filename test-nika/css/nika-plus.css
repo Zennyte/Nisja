@@ -63,20 +63,18 @@
   .pi-dialog[open] { animation: none; }
 }
 
-/* ===== Mbikëqyrje: an on-site inspection story ===== */
+/* ===== Mbikëqyrje: one full-screen stage; one scroll, swipe or key = one step (js/nika-plus.js) ===== */
 .sv { max-width: 1320px; margin: clamp(40px, 7vw, 110px) auto; padding: 0 clamp(20px, 5vw, 64px); }
-.sv-head { margin-bottom: clamp(26px, 4vw, 54px); }
-.sv-head h2 { font: 300 clamp(36px, 4.4vw, 68px)/1.02 var(--font-display); margin: 12px 0 0; color: var(--white); }
+.sv-stage { min-height: calc(100svh - var(--nk-hdr, 74px)); display: grid; grid-template-rows: auto 1fr auto; gap: clamp(14px, 2.4vh, 28px); padding: clamp(10px, 2vh, 24px) 0; box-sizing: border-box; }
+.sv-head h2 { font: 300 clamp(32px, 4vw, 60px)/1.02 var(--font-display); margin: 10px 0 0; color: var(--white); }
 .sv-head h2 em { color: var(--gold); }
-.sv-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 80px); }
-.sv-frame-wrap { position: relative; }
-.sv-frame { position: sticky; top: calc(50vh - min(33vw, 64vh) * .5 + 20px); margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--charcoal); }
+.sv-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 4vw, 64px); align-items: center; min-height: 0; }
+.sv-frame { position: relative; margin: 0; aspect-ratio: 16 / 10; max-height: calc(100svh - var(--nk-hdr, 74px) - 240px); width: 100%; overflow: hidden; background: var(--charcoal); justify-self: start; }
 .sv-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 0 100%); transform: scale(1.06);
   transition: clip-path 1s cubic-bezier(.65,0,.25,1), transform 1.6s cubic-bezier(.2,.7,.2,1); }
 .sv-shot.on { clip-path: inset(0); transform: scale(1); z-index: 1; }
 .sv-shot.was { clip-path: inset(0); transform: scale(1); }
-/* viewfinder: corner brackets, centre cross, a slow scanning line and the frame counter */
-.sv-c { position: absolute; z-index: 3; width: 26px; height: 26px; border: 0 solid var(--gold); }
+.sv-c { position: absolute; z-index: 3; width: 24px; height: 24px; border: 0 solid var(--gold); }
 .sv-c1 { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
 .sv-c2 { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; }
 .sv-c3 { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
@@ -86,25 +84,32 @@
 .sv-scan { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(201,169,110,.9), transparent);
   box-shadow: 0 0 14px rgba(201,169,110,.6); animation: svScan 4.5s ease-in-out infinite alternate; }
 @keyframes svScan { from { transform: translateY(0); } to { transform: translateY(var(--sv-h, 400px)); } }
-.sv-hud { position: absolute; z-index: 3; left: 50px; top: 18px; font: 400 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--white);
+.sv-hud { position: absolute; z-index: 3; left: 48px; top: 18px; font: 400 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--white);
   text-shadow: 0 1px 6px rgba(0,0,0,.7); display: flex; align-items: center; gap: 8px; }
 .sv-hud b { color: var(--gold); font-weight: 400; }
 .sv-dot { width: 8px; height: 8px; border-radius: 50%; background: #d64a3a; animation: svRec 1.4s steps(2, jump-none) infinite; }
 @keyframes svRec { 50% { opacity: .2; } }
-/* the steps: each one checks off as you pass it */
-.sv-steps { list-style: none; margin: 0; padding: 0; }
-.sv-step { display: grid; grid-template-columns: 34px 1fr; gap: 18px; min-height: 58vh; align-content: center; padding: 20px 0; color: var(--muted); transition: color .5s; }
-.sv-step:first-child { min-height: 42vh; align-content: start; padding-top: 6vh; }
-.sv-step.on { color: var(--white); }
+/* the steps share one spot: only the current one shows, so nothing needs scrolling into view */
+.sv-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.sv-step { grid-area: 1 / 1; display: grid; grid-template-columns: 34px 1fr; gap: 18px; align-content: center; opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity .55s, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s .55s; color: var(--white); }
+.sv-step.on { opacity: 1; visibility: visible; transform: none; transition: opacity .55s .15s, transform .7s .15s cubic-bezier(.2,.7,.2,1), visibility 0s; }
 .sv-k { font: 400 12px/1 var(--font-body); letter-spacing: .14em; color: var(--gold); }
-.sv-step h3 { font: 300 clamp(26px, 2.5vw, 38px)/1.1 var(--font-display); margin: 10px 0 12px; color: inherit; }
+.sv-step h3 { font: 300 clamp(26px, 2.6vw, 40px)/1.1 var(--font-display); margin: 10px 0 12px; color: inherit; }
 .sv-step p { font: 300 15px/1.65 var(--font-body); margin: 0; max-width: 40ch; color: var(--muted); }
 .sv-check { width: 32px; height: 32px; margin-top: 2px; }
 .sv-check circle, .sv-check path { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1;
   transition: stroke-dashoffset .8s cubic-bezier(.65,0,.25,1); }
-.sv-check circle { stroke: rgba(201,169,110,.35); stroke-dashoffset: 0; }
-.sv-step.on .sv-check path, .sv-step.done .sv-check path { stroke-dashoffset: 0; transition-delay: .25s; }
-.sv-step.on .sv-check circle, .sv-step.done .sv-check circle { stroke: var(--gold); }
+.sv-check circle { stroke-dashoffset: 0; }
+.sv-step.on .sv-check path { stroke-dashoffset: 0; transition-delay: .45s; }
+/* 01-04: where you are, and a way to jump */
+.sv-dots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sv-dot-b { all: unset; box-sizing: border-box; cursor: pointer; padding: 9px 12px; min-width: 44px; text-align: center; border-top: 2px solid rgba(201,169,110,.25);
+  font: 400 12px/1 var(--font-body); letter-spacing: .14em; color: var(--muted); transition: color .4s, border-color .4s; }
+.sv-dot-b.on, .sv-dot-b.done { border-top-color: var(--gold); }
+.sv-dot-b.on { color: var(--white); }
+.sv-dot-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sv-hint { margin-left: auto; font: 400 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 /* the figures on a gold measuring ruler */
 .sv-ruler { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid rgba(201,169,110,.55);
   background: repeating-linear-gradient(90deg, rgba(201,169,110,.55) 0 1px, transparent 1px 2.5%) top / 100% 8px no-repeat,
@@ -113,18 +118,20 @@
 .sv-num { font: 300 clamp(38px, 4vw, 60px)/1 var(--font-display); color: var(--white); }
 .sv-lab { font: 400 12px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 900px) {
-  .sv-body { grid-template-columns: 1fr; gap: 0; }
-  /* phones: the viewfinder sits right under the header (its real height, measured), edge to edge and taller */
-  .sv-frame-wrap { position: sticky; top: var(--nk-hdr, 74px); z-index: 2; margin: 0 calc(50% - 50vw); padding-bottom: 14px;   /* full bleed: edge to edge of the screen */
-    background: linear-gradient(var(--black) 88%, transparent); }
-  .sv-frame { position: relative; top: auto; aspect-ratio: 10 / 9; }
-  .sv-c { width: 20px; height: 20px; }
-  .sv-hud { left: 42px; }
-  .sv-step { min-height: 46svh; align-content: end; padding-bottom: 6svh; }
-  .sv-step:first-child { min-height: 40svh; padding-top: 2vh; }
-  .sv-ruler { grid-template-columns: repeat(2, 1fr); background-size: 100% 8px, 100% 16px; }
+  .sv-body { grid-template-columns: 1fr; gap: 18px; align-content: start; }
+  .sv-frame { justify-self: stretch; width: 100vw; margin: 0 calc(50% - 50vw); aspect-ratio: 4 / 3; max-height: 44svh; }
+  .sv-c { width: 18px; height: 18px; }
+  .sv-hud { left: 40px; }
+  .sv-head h2 { font-size: clamp(28px, 8vw, 38px); }
+  .sv-step p { font-size: 14.5px; }
+  .sv-hint { display: none; }
+  .sv-ruler { grid-template-columns: repeat(2, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .sv-scan, .sv-dot { animation: none; } .sv-shot, .sv-check path { transition: none; } }
+/* reduced motion: no stepping, the four steps simply follow each other */
+.sv.static .sv-steps { gap: 28px; }
+.sv.static .sv-step { grid-area: auto; opacity: 1; visibility: visible; transform: none; }
+.sv.static .sv-dots, .sv.static .sv-shot:not(:first-child) { display: none; }
+@media (prefers-reduced-motion: reduce) { .sv-scan, .sv-dot { animation: none; } .sv-shot, .sv-step, .sv-check path { transition: none; } }
 
 /* the projects section hid its overflow, which switches off sticky positioning inside it; clip looks the same and keeps the viewfinder in place */
 @supports (overflow: clip) { #projects { overflow: clip; } }
