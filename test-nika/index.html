@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Nika Architecture Studio</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="vendor/splide-core.min.css">
+<link rel="stylesheet" href="css/style.css?v=39">
+<link rel="stylesheet" href="css/hero-draw.css">
+</head>
+<body>
+
+<!-- ══ INTRO OVERLAY ══ -->
+<div id="intro-overlay">
+  <canvas id="intro-canvas" width="1100" height="260"></canvas>
+  <div class="intro-divider" id="introDivider"></div>
+  <div class="intro-name" id="introName">
+    <span class="intro-n1">Nika</span>
+    <span class="intro-n2">Architecture Studio</span>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#hero" class="logo-img-link">
+    <img src="LOGO2.png" alt="Nika Architecture Studio" class="nav-logo-img" decoding="async" fetchpriority="high"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projekte</a></li>
+    <li><a href="#about">Rreth Nesh</a></li>
+    <li><a href="#contact">Kontakti</a></li>
+    <li><a href="https://maps.app.goo.gl/qZ67y5KEwfSBMcUPA" target="_blank" rel="noopener" class="nav-location">
+      <svg class="nav-location-icon" width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.5 0C3.015 0 1 2.015 1 4.5C1 7.875 5.5 14 5.5 14C5.5 14 10 7.875 10 4.5C10 2.015 7.985 0 5.5 0ZM5.5 6.125C4.602 6.125 3.875 5.398 3.875 4.5C3.875 3.602 4.602 2.875 5.5 2.875C6.398 2.875 7.125 3.602 7.125 4.5C7.125 5.398 6.398 6.125 5.5 6.125Z" fill="currentColor"/>
+      </svg>
+      Lokacioni
+    </a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#projects" class="mob-link">Projects</a>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#contact" class="mob-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <a href="https://maps.app.goo.gl/qZ67y5KEwfSBMcUPA" target="_blank" rel="noopener" class="mob-link mob-link-location">
+    <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 0C3.015 0 1 2.015 1 4.5C1 7.875 5.5 14 5.5 14C5.5 14 10 7.875 10 4.5C10 2.015 7.985 0 5.5 0ZM5.5 6.125C4.602 6.125 3.875 5.398 3.875 4.5C3.875 3.602 4.602 2.875 5.5 2.875C6.398 2.875 7.125 3.602 7.125 4.5C7.125 5.398 6.398 6.125 5.5 6.125Z" fill="currentColor"/></svg>Lokacioni
+  </a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <!-- the house is drawn: construction lines, then a pencil drawing, then the render washes in (WebGL; without it the render is shown) -->
+  <div class="hero-art" id="heroArt" aria-hidden="true">
+    <canvas class="hd-gl" id="hdGl"></canvas>
+    <svg class="hd-lines" id="hdLines" viewBox="0 0 1280 1280" preserveAspectRatio="none"><path class="hd-g" pathLength="1" style="--i:0" d="M-885.3 696.7L2352.8 915.3"/><path class="hd-g" pathLength="1" style="--i:1" d="M-1056.1 442.4L2146.6 835.6"/><path class="hd-g" pathLength="1" style="--i:2" d="M-1020.5 511.4L2145.0 851.6"/><path class="hd-g" pathLength="1" style="--i:3" d="M-1325.4 1060.7L1686.9 250.3"/><path class="hd-g" pathLength="1" style="--i:4" d="M-1320.5 1051.3L1679.0 338.2"/><path class="hd-g" pathLength="1" style="--i:5" d="M-1020.9 519.5L2040.4 840.5"/><path class="hd-g" pathLength="1" style="--i:6" d="M-1050.8 380.4L1994.3 801.1"/><path class="hd-l" pathLength="1" style="--i:0" d="M511.5 791.0L956.0 821.0"/><path class="hd-l" pathLength="1" style="--i:1" d="M333.5 613.0L757.0 665.0"/><path class="hd-l" pathLength="1" style="--i:2" d="M371.5 661.0L753.0 702.0"/><path class="hd-l" pathLength="1" style="--i:3" d="M26.5 697.0L335.0 614.0"/><path class="hd-l" pathLength="1" style="--i:4" d="M41.5 727.5L317.0 662.0"/><path class="hd-l" pathLength="1" style="--i:5" d="M371.5 665.5L648.0 694.5"/><path class="hd-l" pathLength="1" style="--i:6" d="M336.0 572.0L607.5 609.5"/><path class="hd-l" pathLength="1" style="--i:7" d="M175.0 563.5L429.5 475.0"/><path class="hd-l" pathLength="1" style="--i:8" d="M1025.5 788.0L1025.5 538.5"/><path class="hd-l" pathLength="1" style="--i:9" d="M755.0 489.5L968.0 530.5"/><path class="hd-l" pathLength="1" style="--i:10" d="M420.0 618.0L619.5 643.0"/><path class="hd-l" pathLength="1" style="--i:11" d="M113.0 640.0L286.5 588.5"/><path class="hd-l" pathLength="1" style="--i:12" d="M317.5 838.0L317.5 662.5"/><path class="hd-l" pathLength="1" style="--i:13" d="M348.5 812.0L515.0 792.0"/><path class="hd-l" pathLength="1" style="--i:14" d="M355.0 805.0L517.0 785.0"/><path class="hd-l" pathLength="1" style="--i:15" d="M359.0 851.0L516.0 836.5"/><path class="hd-l" pathLength="1" style="--i:16" d="M285.0 524.0L430.0 473.5"/><path class="hd-l" pathLength="1" style="--i:17" d="M761.0 869.0L910.5 860.0"/><path class="hd-l" pathLength="1" style="--i:18" d="M992.5 823.5L1142.0 833.5"/><path class="hd-l" pathLength="1" style="--i:19" d="M368.5 808.5L515.5 791.0"/><path class="hd-l" pathLength="1" style="--i:20" d="M900.0 858.5L1046.0 865.5"/><path class="hd-l" pathLength="1" style="--i:21" d="M611.5 687.0L756.0 702.5"/><path class="hd-l" pathLength="1" style="--i:22" d="M205.5 647.5L332.0 613.5"/><path class="hd-l" pathLength="1" style="--i:23" d="M1005.0 911.5L1128.0 915.0"/><path class="hd-l" pathLength="1" style="--i:24" d="M825.5 672.5L825.5 555.0"/><path class="hd-l" pathLength="1" style="--i:25" d="M854.0 678.0L854.0 561.0"/><path class="hd-l" pathLength="1" style="--i:26" d="M179.5 701.5L291.0 675.5"/><path class="hd-l" pathLength="1" style="--i:27" d="M29.5 815.0L29.5 705.0"/><path class="hd-l" pathLength="1" style="--i:28" d="M431.0 475.5L431.0 585.0"/><path class="hd-l" pathLength="1" style="--i:29" d="M71.5 680.5L176.0 652.5"/><path class="hd-l" pathLength="1" style="--i:30" d="M965.5 692.0L965.5 586.0"/><path class="hd-l" pathLength="1" style="--i:31" d="M62.0 833.5L62.0 729.0"/><path class="hd-l" pathLength="1" style="--i:32" d="M415.5 848.5L518.5 839.5"/><path class="hd-l" pathLength="1" style="--i:33" d="M926.0 522.0L1026.5 541.5"/><path class="hd-l" pathLength="1" style="--i:34" d="M320.5 553.0L416.5 522.5"/><path class="hd-l" pathLength="1" style="--i:35" d="M105.0 642.5L201.0 614.0"/><path class="hd-l" pathLength="1" style="--i:36" d="M929.0 672.0L929.0 572.0"/><path class="hd-l" pathLength="1" style="--i:37" d="M688.5 619.5L688.5 520.5"/><path class="hd-l" pathLength="1" style="--i:38" d="M224.5 639.0L320.0 613.5"/><path class="hd-l" pathLength="1" style="--i:39" d="M67.5 831.5L67.5 735.0"/><path class="hd-l" pathLength="1" style="--i:40" d="M1172.5 1027.5L1172.5 932.0"/><path class="hd-l" pathLength="1" style="--i:41" d="M335.5 571.0L430.0 584.0"/><path class="hd-l" pathLength="1" style="--i:42" d="M594.0 1025.5L594.0 930.5"/><path class="hd-l" pathLength="1" style="--i:43" d="M671.0 510.0L759.5 485.5"/><path class="hd-l" pathLength="1" style="--i:44" d="M371.5 753.0L371.5 661.5"/><path class="hd-l" pathLength="1" style="--i:45" d="M737.0 762.5L827.5 770.0"/><path class="hd-l" pathLength="1" style="--i:46" d="M453.0 521.5L542.5 535.5"/><path class="hd-l" pathLength="1" style="--i:47" d="M62.5 729.0L149.0 708.5"/><path class="hd-l" pathLength="1" style="--i:48" d="M289.5 522.5L373.5 493.5"/><path class="hd-l" pathLength="1" style="--i:49" d="M672.0 512.0L756.5 489.0"/><path class="hd-l" pathLength="1" style="--i:50" d="M293.0 807.5L293.0 720.0"/><path class="hd-l" pathLength="1" style="--i:51" d="M672.0 513.5L756.0 490.0"/><path class="hd-l" pathLength="1" style="--i:52" d="M848.0 644.5L848.0 558.0"/><path class="hd-l" pathLength="1" style="--i:53" d="M654.0 695.5L740.0 704.5"/><path class="hd-l" pathLength="1" style="--i:54" d="M827.0 641.0L828.0 554.5"/><path class="hd-l" pathLength="1" style="--i:55" d="M930.5 601.0L930.5 687.5"/><path class="hd-l" pathLength="1" style="--i:56" d="M851.0 644.5L851.0 558.5"/><path class="hd-l" pathLength="1" style="--i:57" d="M426.5 968.5L426.5 883.0"/><path class="hd-l" pathLength="1" style="--i:58" d="M934.5 688.0L934.5 603.0"/><path class="hd-l" pathLength="1" style="--i:59" d="M521.5 597.5L605.0 609.0"/><path class="hd-l" pathLength="1" style="--i:60" d="M149.5 544.0L149.5 627.5"/><path class="hd-l" pathLength="1" style="--i:61" d="M294.5 602.5L377.0 613.0"/><path class="hd-l" pathLength="1" style="--i:62" d="M286.5 934.5L344.0 993.5"/><path class="hd-l" pathLength="1" style="--i:63" d="M1063.0 866.5L1145.0 870.5"/><path class="hd-l" pathLength="1" style="--i:64" d="M513.5 538.0L594.5 550.5"/><path class="hd-l" pathLength="1" style="--i:65" d="M1182.5 871.5L1182.5 953.5"/><path class="hd-l" pathLength="1" style="--i:66" d="M372.0 612.0L449.5 622.0"/><path class="hd-l" pathLength="1" style="--i:67" d="M452.5 549.5L529.0 561.0"/><path class="hd-l" pathLength="1" style="--i:68" d="M452.5 552.0L529.0 563.5"/><path class="hd-l" pathLength="1" style="--i:69" d="M452.5 550.5L529.0 562.0"/><path class="hd-l" pathLength="1" style="--i:70" d="M452.5 557.0L529.0 569.0"/><path class="hd-l" pathLength="1" style="--i:71" d="M452.5 567.0L529.0 578.0"/><path class="hd-l" pathLength="1" style="--i:72" d="M452.5 586.0L529.0 596.5"/><path class="hd-l" pathLength="1" style="--i:73" d="M452.5 575.5L529.0 585.5"/><path class="hd-l" pathLength="1" style="--i:74" d="M452.5 528.0L528.5 540.0"/><path class="hd-l" pathLength="1" style="--i:75" d="M452.5 531.5L528.5 543.5"/><path class="hd-l" pathLength="1" style="--i:76" d="M453.0 529.5L529.0 541.5"/><path class="hd-l" pathLength="1" style="--i:77" d="M452.5 536.5L528.5 548.0"/><path class="hd-l" pathLength="1" style="--i:78" d="M452.5 527.0L528.5 539.0"/><path class="hd-l" pathLength="1" style="--i:79" d="M452.5 541.0L528.5 552.5"/><path class="hd-l" pathLength="1" style="--i:80" d="M534.5 594.5L610.5 605.5"/><path class="hd-l" pathLength="1" style="--i:81" d="M452.5 577.5L528.5 588.5"/><path class="hd-l" pathLength="1" style="--i:82" d="M452.5 578.5L528.5 589.0"/><path class="hd-l" pathLength="1" style="--i:83" d="M534.5 586.0L610.5 596.5"/><path class="hd-l" pathLength="1" style="--i:84" d="M452.5 585.0L528.5 595.0"/><path class="hd-l" pathLength="1" style="--i:85" d="M452.5 574.0L528.5 584.5"/><path class="hd-l" pathLength="1" style="--i:86" d="M231.5 897.5L308.0 899.5"/><path class="hd-l" pathLength="1" style="--i:87" d="M829.0 638.5L829.5 562.0"/><path class="hd-l" pathLength="1" style="--i:88" d="M453.0 526.0L528.5 538.0"/><path class="hd-l" pathLength="1" style="--i:89" d="M535.0 589.0L610.5 600.0"/><path class="hd-l" pathLength="1" style="--i:90" d="M534.5 571.0L610.0 582.0"/><path class="hd-l" pathLength="1" style="--i:91" d="M453.0 570.5L528.5 581.5"/><path class="hd-l" pathLength="1" style="--i:92" d="M535.0 598.5L610.5 608.5"/><path class="hd-l" pathLength="1" style="--i:93" d="M534.5 588.0L610.0 598.5"/><path class="hd-l" pathLength="1" style="--i:94" d="M535.0 592.5L610.5 603.0"/><path class="hd-l" pathLength="1" style="--i:95" d="M452.5 587.0L528.0 597.5"/><path class="hd-l" pathLength="1" style="--i:96" d="M534.5 591.5L610.0 602.0"/><path class="hd-l" pathLength="1" style="--i:97" d="M536.5 604.0L612.0 614.0"/><path class="hd-l" pathLength="1" style="--i:98" d="M535.0 543.5L610.0 555.5"/><path class="hd-l" pathLength="1" style="--i:99" d="M453.5 524.5L528.5 536.5"/><path class="hd-l" pathLength="1" style="--i:100" d="M529.0 631.0L529.0 555.0"/><path class="hd-l" pathLength="1" style="--i:101" d="M535.0 569.5L610.0 581.0"/><path class="hd-l" pathLength="1" style="--i:102" d="M535.0 567.5L610.0 578.5"/><path class="hd-l" pathLength="1" style="--i:103" d="M452.5 556.5L527.5 567.5"/><path class="hd-l" pathLength="1" style="--i:104" d="M535.0 597.0L610.0 607.0"/><path class="hd-l" pathLength="1" style="--i:105" d="M737.5 779.0L812.5 770.5"/><path class="hd-l" pathLength="1" style="--i:106" d="M903.0 568.0L977.5 580.5"/><path class="hd-l" pathLength="1" style="--i:107" d="M902.5 716.0L977.0 724.0"/><path class="hd-l" pathLength="1" style="--i:108" d="M453.5 521.5L527.5 533.0"/><path class="hd-l" pathLength="1" style="--i:109" d="M903.5 567.5L976.5 580.0"/><path class="hd-l" pathLength="1" style="--i:110" d="M830.0 638.5L831.5 564.5"/><path class="hd-l" pathLength="1" style="--i:111" d="M604.5 1019.0L604.5 945.0"/><path class="hd-l" pathLength="1" style="--i:112" d="M535.0 605.0L608.0 615.0"/><path class="hd-l" pathLength="1" style="--i:113" d="M535.0 601.0L608.0 610.5"/><path class="hd-l" pathLength="1" style="--i:114" d="M904.0 803.0L905.5 729.5"/><path class="hd-l" pathLength="1" style="--i:115" d="M537.5 587.5L610.0 597.5"/><path class="hd-l" pathLength="1" style="--i:116" d="M609.5 1016.5L609.5 944.0"/><path class="hd-l" pathLength="1" style="--i:117" d="M903.0 684.0L974.5 693.0"/><path class="hd-l" pathLength="1" style="--i:118" d="M535.0 582.5L606.0 592.5"/><path class="hd-l" pathLength="1" style="--i:119" d="M536.5 580.5L607.5 590.5"/><path class="hd-l" pathLength="1" style="--i:120" d="M535.0 594.0L606.0 603.5"/><path class="hd-l" pathLength="1" style="--i:121" d="M453.0 554.5L523.5 564.5"/><path class="hd-l" pathLength="1" style="--i:122" d="M619.0 507.5L689.0 520.0"/><path class="hd-l" pathLength="1" style="--i:123" d="M239.5 751.5L239.5 822.0"/><path class="hd-l" pathLength="1" style="--i:124" d="M247.5 598.5L315.0 578.5"/><path class="hd-l" pathLength="1" style="--i:125" d="M537.0 535.5L605.5 546.5"/><path class="hd-l" pathLength="1" style="--i:126" d="M452.5 542.0L520.0 552.5"/><path class="hd-l" pathLength="1" style="--i:127" d="M535.0 576.5L602.5 586.5"/><path class="hd-l" pathLength="1" style="--i:128" d="M535.0 572.0L602.5 582.0"/><path class="hd-l" pathLength="1" style="--i:129" d="M41.0 796.0L41.0 728.0"/><path class="hd-l" pathLength="1" style="--i:130" d="M432.5 915.0L445.0 981.5"/><path class="hd-l" pathLength="1" style="--i:131" d="M535.0 573.0L602.0 583.0"/><path class="hd-l" pathLength="1" style="--i:132" d="M534.5 595.5L601.5 605.5"/><path class="hd-l" pathLength="1" style="--i:133" d="M902.5 716.5L903.0 784.0"/><path class="hd-l" pathLength="1" style="--i:134" d="M534.5 558.5L601.0 568.0"/><path class="hd-l" pathLength="1" style="--i:135" d="M463.0 573.0L529.0 582.5"/><path class="hd-l" pathLength="1" style="--i:136" d="M41.0 470.5L107.5 472.0"/><path class="hd-l" pathLength="1" style="--i:137" d="M986.0 860.5L1051.5 863.5"/><path class="hd-l" pathLength="1" style="--i:138" d="M1128.0 980.0L1128.0 914.5"/><path class="hd-l" pathLength="1" style="--i:139" d="M452.5 558.5L517.0 569.5"/><path class="hd-l" pathLength="1" style="--i:140" d="M536.0 574.5L600.5 584.0"/><path class="hd-l" pathLength="1" style="--i:141" d="M336.0 923.0L336.0 858.0"/><path class="hd-l" pathLength="1" style="--i:142" d="M902.5 599.0L966.5 609.5"/><path class="hd-l" pathLength="1" style="--i:143" d="M452.5 553.0L516.0 562.5"/><path class="hd-l" pathLength="1" style="--i:144" d="M902.5 570.0L965.5 580.5"/><path class="hd-l" pathLength="1" style="--i:145" d="M471.5 947.0L481.5 884.5"/><path class="hd-l" pathLength="1" style="--i:146" d="M540.0 576.0L602.5 585.5"/><path class="hd-l" pathLength="1" style="--i:147" d="M782.5 1147.0L824.0 1194.5"/><path class="hd-l" pathLength="1" style="--i:148" d="M284.5 922.0L328.5 967.0"/><path class="hd-l" pathLength="1" style="--i:149" d="M548.5 571.0L610.5 579.5"/><path class="hd-l" pathLength="1" style="--i:150" d="M621.0 611.0L621.0 548.5"/><path class="hd-l" pathLength="1" style="--i:151" d="M977.5 644.0L977.5 581.5"/><path class="hd-l" pathLength="1" style="--i:152" d="M418.0 585.0L418.0 522.5"/><path class="hd-l" pathLength="1" style="--i:153" d="M452.5 548.0L514.0 557.5"/><path class="hd-l" pathLength="1" style="--i:154" d="M465.5 539.5L527.0 549.0"/><path class="hd-l" pathLength="1" style="--i:155" d="M972.5 798.0L973.5 736.0"/><path class="hd-l" pathLength="1" style="--i:156" d="M774.5 1145.0L826.5 1178.5"/><path class="hd-l" pathLength="1" style="--i:157" d="M158.5 624.5L158.5 563.0"/><path class="hd-l" pathLength="1" style="--i:158" d="M454.0 531.0L514.0 540.0"/><path class="hd-l" pathLength="1" style="--i:159" d="M452.5 564.5L512.5 573.0"/><path class="hd-l" pathLength="1" style="--i:160" d="M1125.5 915.5L1125.5 976.0"/><path class="hd-l" pathLength="1" style="--i:161" d="M371.5 874.0L371.5 934.5"/><path class="hd-l" pathLength="1" style="--i:162" d="M542.0 545.5L601.5 555.5"/><path class="hd-l" pathLength="1" style="--i:163" d="M452.5 580.5L512.0 589.5"/><path class="hd-l" pathLength="1" style="--i:164" d="M418.0 760.0L418.0 700.0"/><path class="hd-l" pathLength="1" style="--i:165" d="M452.5 580.0L512.0 588.0"/><path class="hd-l" pathLength="1" style="--i:166" d="M534.5 566.5L593.0 575.0"/><path class="hd-l" pathLength="1" style="--i:167" d="M452.5 540.0L511.0 548.5"/><path class="hd-l" pathLength="1" style="--i:168" d="M535.0 578.0L593.5 586.5"/><path class="hd-l" pathLength="1" style="--i:169" d="M535.0 579.0L593.5 587.0"/><path class="hd-l" pathLength="1" style="--i:170" d="M1130.5 974.0L1130.5 915.5"/><path class="hd-l" pathLength="1" style="--i:171" d="M850.5 558.5L850.5 617.0"/><path class="hd-l" pathLength="1" style="--i:172" d="M453.0 573.0L511.0 581.0"/><path class="hd-l" pathLength="1" style="--i:173" d="M57.0 1253.0L114.5 1243.0"/><path class="hd-l" pathLength="1" style="--i:174" d="M535.0 585.0L592.5 593.0"/><path class="hd-l" pathLength="1" style="--i:175" d="M453.0 576.5L510.5 584.5"/><path class="hd-l" pathLength="1" style="--i:176" d="M537.0 542.5L594.0 551.5"/><path class="hd-l" pathLength="1" style="--i:177" d="M452.5 555.5L509.5 563.5"/><path class="hd-l" pathLength="1" style="--i:178" d="M565.0 841.5L622.0 844.0"/><path class="hd-l" pathLength="1" style="--i:179" d="M455.5 569.5L512.0 577.5"/><path class="hd-l" pathLength="1" style="--i:180" d="M545.0 857.5L602.0 860.0"/><path class="hd-l" pathLength="1" style="--i:181" d="M1104.0 866.5L1160.5 869.0"/><path class="hd-l" pathLength="1" style="--i:182" d="M535.0 584.5L591.0 592.5"/><path class="hd-l" pathLength="1" style="--i:183" d="M467.5 525.5L523.0 534.0"/><path class="hd-l" pathLength="1" style="--i:184" d="M452.5 532.0L452.5 588.0"/><path class="hd-l" pathLength="1" style="--i:185" d="M542.0 603.5L597.5 611.0"/><path class="hd-l" pathLength="1" style="--i:186" d="M453.0 565.5L508.0 574.0"/><path class="hd-l" pathLength="1" style="--i:187" d="M462.5 584.5L517.5 592.5"/><path class="hd-l" pathLength="1" style="--i:188" d="M903.5 785.0L905.0 729.5"/><path class="hd-l" pathLength="1" style="--i:189" d="M962.5 670.5L962.5 615.0"/><path class="hd-l" pathLength="1" style="--i:190" d="M904.5 803.0L905.5 747.5"/><path class="hd-l" pathLength="1" style="--i:191" d="M456.0 585.0L511.0 592.5"/><path class="hd-l" pathLength="1" style="--i:192" d="M474.0 564.5L528.5 572.5"/><path class="hd-l" pathLength="1" style="--i:193" d="M738.5 857.5L793.5 854.5"/><path class="hd-l" pathLength="1" style="--i:194" d="M460.0 586.5L514.5 594.0"/><path class="hd-l" pathLength="1" style="--i:195" d="M537.5 599.0L592.0 606.5"/><path class="hd-l" pathLength="1" style="--i:196" d="M476.0 563.5L529.0 549.0"/><path class="hd-l" pathLength="1" style="--i:197" d="M618.0 611.0L672.5 618.0"/><path class="hd-l" pathLength="1" style="--i:198" d="M776.0 1125.0L815.0 1163.5"/><path class="hd-l" pathLength="1" style="--i:199" d="M757.5 1095.0L808.0 1114.0"/><path class="hd-l" pathLength="1" style="--i:200" d="M828.5 609.0L829.0 555.0"/><path class="hd-l" pathLength="1" style="--i:201" d="M787.0 1096.5L840.5 1101.5"/><path class="hd-l" pathLength="1" style="--i:202" d="M546.5 583.0L599.5 590.5"/><path class="hd-l" pathLength="1" style="--i:203" d="M846.5 648.0L846.5 594.5"/><path class="hd-l" pathLength="1" style="--i:204" d="M835.5 645.0L837.0 591.5"/><path class="hd-l" pathLength="1" style="--i:205" d="M695.5 568.5L696.0 622.0"/><path class="hd-l" pathLength="1" style="--i:206" d="M315.5 510.5L365.5 493.0"/><path class="hd-l" pathLength="1" style="--i:207" d="M195.0 814.5L195.0 761.5"/><path class="hd-l" pathLength="1" style="--i:208" d="M412.5 528.5L412.5 581.5"/><path class="hd-l" pathLength="1" style="--i:209" d="M226.5 542.0L276.0 524.5"/><path class="hd-l" pathLength="1" style="--i:210" d="M535.5 603.0L587.5 610.0"/><path class="hd-l" pathLength="1" style="--i:211" d="M773.0 1118.0L810.0 1155.0"/><path class="hd-l" pathLength="1" style="--i:212" d="M477.0 548.5L528.5 556.0"/><path class="hd-l" pathLength="1" style="--i:213" d="M59.0 1252.0L110.0 1242.0"/><path class="hd-l" pathLength="1" style="--i:214" d="M848.0 722.0L848.5 774.0"/><path class="hd-l" pathLength="1" style="--i:215" d="M725.0 568.5L726.5 620.5"/><path class="hd-l" pathLength="1" style="--i:216" d="M851.0 723.5L851.5 775.5"/><path class="hd-l" pathLength="1" style="--i:217" d="M452.5 564.0L503.5 571.0"/><path class="hd-l" pathLength="1" style="--i:218" d="M849.0 722.0L850.0 773.5"/><path class="hd-l" pathLength="1" style="--i:219" d="M854.0 723.5L854.0 774.5"/><path class="hd-l" pathLength="1" style="--i:220" d="M826.5 772.5L828.0 721.5"/><path class="hd-l" pathLength="1" style="--i:221" d="M534.5 538.5L535.0 589.5"/><path class="hd-l" pathLength="1" style="--i:222" d="M826.5 610.5L826.5 560.0"/><path class="hd-l" pathLength="1" style="--i:223" d="M610.5 559.0L610.5 609.5"/><path class="hd-l" pathLength="1" style="--i:224" d="M432.0 912.5L441.0 962.0"/><path class="hd-l" pathLength="1" style="--i:225" d="M737.5 1106.0L769.0 1145.0"/><path class="hd-l" pathLength="1" style="--i:226" d="M1181.5 941.0L1181.5 891.0"/><path class="hd-l" pathLength="1" style="--i:227" d="M840.5 855.5L890.0 857.5"/><path class="hd-l" pathLength="1" style="--i:228" d="M850.5 773.5L850.5 724.0"/><path class="hd-l" pathLength="1" style="--i:229" d="M756.5 752.0L756.5 702.5"/></svg>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Arkitekturë & Inxhinieri</div>
+    <h1>Nga ideja<br/> në <em>realizim</em></h1>
+    <a href="#projects" class="hero-cta">Portfolio<span class="arrow">→</span></a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <div class="projects-intro">
+    <div class="section-tag">Portfolio arkitekturore</div>
+    <h2><em>Projektet</em></h2>
+    <p>Çdo projekt është një dialog unik mes peizazhit, vizionit të klientit dhe përkushtimit tonë për një formë arkitekturore të qëndrueshme.</p>
+  </div>
+
+  <!-- GRID: 4 projects
+       ─────────────────────────────────────────────────────
+       To add images: set src="" to your filename, e.g.
+         src="project-norway.jpg"
+       Images auto-fill each card with object-fit: cover.
+       Any image size or ratio works — no overflow possible.
+       ───────────────────────────────────────────────────── -->
+  <div class="projects-grid">
+
+  <div class="project-card">
+    <img class="project-visual" src="images/9 (2).webp" alt="Shtëpi private familjare" loading="lazy" decoding="async"/>
+    <div class="project-category">Shtëpi</div>
+    <div class="project-info">
+      <div class="project-num">01 / Fushëveprimi</div>
+      <div class="project-name">Banimi Individual</div>
+      <div class="project-loc">Shtëpi private dhe hapësira familjare</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img class="project-visual" src="images/E.D. 2025 (5).webp" alt="Projektim banesor dhe interior" loading="lazy" decoding="async"/>
+    <div class="project-category">Banesa</div>
+    <div class="project-info">
+      <div class="project-num">02 / Fushëveprimi</div>
+      <div class="project-name">Banimi Urban</div>
+      <div class="project-loc">Apartamente, organizim hapësinor dhe interior</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img class="project-visual" src="images/F.B. 2025 - 1 (3).webp" alt="Hapësirë komerciale dhe afariste" loading="lazy" decoding="async"/>
+    <div class="project-category">Biznese</div>
+    <div class="project-info">
+      <div class="project-num">03 / Fushëveprimi</div>
+      <div class="project-name">Hapësira Afariste</div>
+      <div class="project-loc">Ambiente pune, shërbimi dhe tregtie</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img class="project-visual" src="images/9 (2).webp" alt="Renovim dhe transformim hapësire" loading="lazy" decoding="async"/>
+    <div class="project-category">Renovime</div>
+    <div class="project-info">
+      <div class="project-num">04 / Fushëveprimi</div>
+      <div class="project-name">Rikthim dhe Përshtatje</div>
+      <div class="project-loc">Renovim, përmirësim dhe transformim i hapësirave ekzistuese</div>
+    </div>
+  </div>
+
+</div><!-- /projects-grid -->
+
+
+
+  <div class="supervision-section" aria-label="Mbikëqyrje ndërtimi">
+    <div class="supervision-layout">
+      <div class="supervision-main">
+        <img src="images/F.B. 2025 - 1 (3).webp" alt="Mbikëqyrje profesionale e punimeve në objekt" loading="lazy" decoding="async"/>
+      </div>
+      <div class="supervision-thumbs" role="list">
+        <button class="supervision-thumb active" type="button" data-src="images/F.B. 2025 v1 (2).webp" data-alt="Mbikëqyrje profesionale e punimeve në objekt" aria-label="Shfaq mbikëqyrjen në objekt"><img src="images/F.B. 2025 v1 (2).webp" alt="" loading="lazy" decoding="async"/></button>
+        <button class="supervision-thumb" type="button" data-src="images/V.D. 2025 (12).png" data-alt="Kontroll cilësie gjatë realizimit të projektit" aria-label="Shfaq kontrollin e cilësisë"><img src="images/V.D. 2025 (12).png" alt="" loading="lazy" decoding="async"/></button>
+        <button class="supervision-thumb" type="button" data-src="images/Sh.S. 2025 (7).webp" data-alt="Koordinim i detajeve arkitektonike në ndërtim" aria-label="Shfaq koordinimin e detajeve"><img src="images/Sh.S. 2025 (7).webp" alt="" loading="lazy" decoding="async"/></button>
+      </div>
+      <div class="supervision-copy">
+        <div class="supervision-card">
+          <div class="section-tag">Mbikëqyrje</div>
+          <h3>Mbikëqyrje Profesionale gjatë Ndërtimit</h3>
+          <p>NIKA ARCHITECTURE STUDIO mbikëqyr punimet në kantier për të siguruar realizim të saktë sipas projektit arkitektonik, dokumentacionit teknik, materialeve dhe detajeve të miratuara.</p>
+        </div>
+      </div>
+      <div class="supervision-stat" aria-label="Të dhëna për mbikëqyrjen">
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Projekte të mbikëqyrura</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="25" data-suffix="+">0+</span>
+          </div>
+        </div>
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Hapësira m²</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="320" >0</span>
+          </div>
+        </div>
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Numri i kateve</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="3" data-suffix="">0</span>
+          </div>
+        </div>
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Koha e ndërtimit</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="12" data-suffix="m">0m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="supervision-layout supervision-layout-mirror">
+      <div class="supervision-main">
+        <img src="images/Sh.S. 2025 (3).webp" alt="Kontroll cilësie gjatë realizimit të projektit" loading="lazy" decoding="async"/>
+      </div>
+      <div class="supervision-thumbs" role="list">
+        <button class="supervision-thumb active" type="button" data-src="images/V.D. 2025 (12).png" data-alt="Kontroll cilësie gjatë realizimit të projektit" aria-label="Shfaq kontrollin e cilësisë"><img src="images/V.D. 2025 (12).png" alt="" loading="lazy" decoding="async"/></button>
+        <button class="supervision-thumb" type="button" data-src="images/Sh.S. 2025 (7).webp" data-alt="Koordinim i detajeve arkitektonike në ndërtim" aria-label="Shfaq koordinimin e detajeve"><img src="images/Sh.S. 2025 (7).webp" alt="" loading="lazy" decoding="async"/></button>
+        <button class="supervision-thumb" type="button" data-src="images/F.B. 2025 v1 (2).webp" data-alt="Mbikëqyrje profesionale e punimeve në objekt" aria-label="Shfaq mbikëqyrjen në objekt"><img src="images/F.B. 2025 v1 (2).webp" alt="" loading="lazy" decoding="async"/></button>
+      </div>
+      <div class="supervision-copy">
+        <div class="supervision-card">
+          <div class="section-tag">Kontroll</div>
+          <h3>Realizim i Saktë i Projektit</h3>
+          <p>Koordinimi në kantier ndihmon që çdo fazë të ruajë cilësinë, ritmin e punimeve dhe përputhjen me detajet arkitektonike të miratuara.</p>
+        </div>
+      </div>
+      <div class="supervision-stat" aria-label="Të dhëna për kontrollin">
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Standarde cilësie</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="100" data-suffix="%">0%</span>
+          </div>
+        </div>
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Vizita në kantier</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="40" data-suffix="+">0+</span>
+          </div>
+        </div>
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Raporte teknike</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="18" data-suffix="+">0+</span>
+          </div>
+        </div>
+        <div class="supervision-stat-item">
+          <div class="supervision-stat-title-box">
+            <span class="supervision-stat-title">Koordinim javor</span>
+          </div>
+          <div class="supervision-stat-num-box">
+            <span class="stat-num supervision-stat-num" data-count="1" data-suffix="x">0x</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPLIDE 3D CONCAVE CAROUSEL -->
+  <div class="sp-3d-wrap">
+    <div id="projectsSplide" class="splide" role="group" aria-label="Architecture projects">
+      <div class="splide__track">
+        <ul class="splide__list">
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/Ndue Lazri_V2 (2).webp" alt="The Obsidian House" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">01 — 2024</span>
+                <strong class="sp-name">The Obsidian House</strong>
+                <span class="sp-loc">Montenegro Coast</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/V.D. 2025 (1).webp" alt="Forest Pavilion" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">02 — 2024</span>
+                <strong class="sp-name">Forest Pavilion</strong>
+                <span class="sp-loc">Swiss Alps, Verbier</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/V2 (4).webp" alt="Cascade Villa" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">03 — 2023</span>
+                <strong class="sp-name">Cascade Villa</strong>
+                <span class="sp-loc">Adriatic Sea, Croatia</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/Sh.S. 2025 (3).webp" alt="Arid House" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">04 — 2023</span>
+                <strong class="sp-name">Arid House</strong>
+                <span class="sp-loc">Marrakech, Morocco</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/F.S. pas renovimit (1).webp" alt="Lakeshore Tower" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">05 — 2022</span>
+                <strong class="sp-name">Lakeshore Tower</strong>
+                <span class="sp-loc">Lake Como, Italy</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/Scene 5_upscale01.webp" alt="The Amber House" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">06 — 2022</span>
+                <strong class="sp-name">The Amber House</strong>
+                <span class="sp-loc">Alentejo, Portugal</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="sp-card">
+              <img class="sp-img" src="images/25.05Scene 1_1.webp" alt="Ridge House" loading="lazy" decoding="async"/>
+              <div class="sp-overlay"></div>
+              <div class="sp-info">
+                <span class="sp-num">07 — 2021</span>
+                <strong class="sp-name">Ridge House</strong>
+                <span class="sp-loc">Kotor, Montenegro</span>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </div><!-- /projectsSplide -->
+
+    <!-- Bottom-centre navigation -->
+    <div class="sp-nav">
+      <button class="sp-nav-btn" id="spPrev" aria-label="Previous project">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9,12 4,7 9,2"/></svg>
+      </button>
+      <button class="sp-nav-btn" id="spNext" aria-label="Next project">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,2 10,7 5,12"/></svg>
+      </button>
+    </div>
+
+  </div><!-- /sp-3d-wrap -->
+
+
+
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-visual">
+    <svg class="about-svg-wrap" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="500" fill="#0d1018" rx="4"/>
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#c9a96e" stroke-width="0.2" opacity="0.15"/>
+        </pattern>
+      </defs>
+      <rect id="nika-grid-rect" width="400" height="500" fill="url(#grid)"/>
+      <rect id="nika-outer-rect" x="60" y="80" width="280" height="360" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.5" rx="1"/>
+      <line id="nika-line-h1" x1="60" y1="230" x2="200" y2="230" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+      <line id="nika-line-v" x1="200" y1="80" x2="200" y2="280" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+      <line id="nika-line-h2" x1="200" y1="320" x2="340" y2="320" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+      <path id="nika-arc1" d="M60 200 A 30 30 0 0 1 90 170" fill="none" stroke="#c9a96e" stroke-width="0.7" opacity="0.5" stroke-dasharray="2 2"/>
+      <path id="nika-arc2" d="M200 200 A 30 30 0 0 0 230 230" fill="none" stroke="#c9a96e" stroke-width="0.7" opacity="0.5" stroke-dasharray="2 2"/>
+      <rect id="nika-acc1" x="120" y="78" width="60" height="6" fill="#c9a96e" opacity="0.6"/>
+      <rect id="nika-acc2" x="238" y="78" width="60" height="6" fill="#c9a96e" opacity="0.4"/>
+      <rect id="nika-acc3" x="56" y="140" width="6" height="60" fill="#c9a96e" opacity="0.5"/>
+      <rect id="nika-acc4" x="338" y="180" width="6" height="80" fill="#c9a96e" opacity="0.4"/>
+      <line id="nika-dim-h" x1="60" y1="60" x2="340" y2="60" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      <line id="nika-dim-tick-h1" x1="60" y1="55" x2="60" y2="65" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      <line id="nika-dim-tick-h2" x1="340" y1="55" x2="340" y2="65" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      <text id="nika-dim-text-h" x="200" y="56" text-anchor="middle" font-size="9" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.5" letter-spacing="2">22.4 m</text>
+      <line id="nika-dim-v" x1="40" y1="80" x2="40" y2="440" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      <line id="nika-dim-tick-v1" x1="35" y1="80" x2="45" y2="80" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      <line id="nika-dim-tick-v2" x1="35" y1="440" x2="45" y2="440" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      <text id="nika-dim-text-v" x="30" y="265" text-anchor="middle" font-size="9" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.5" letter-spacing="2" transform="rotate(-90 30 265)">18.0 m</text>
+      <text id="nika-label-living" x="115" y="162" text-anchor="middle" font-size="8" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.4" letter-spacing="1.5">LIVING</text>
+      <text id="nika-label-kitchen" x="280" y="190" text-anchor="middle" font-size="8" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.4" letter-spacing="1.5">KITCHEN</text>
+      <text id="nika-label-primary" x="115" y="340" text-anchor="middle" font-size="8" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.4" letter-spacing="1.5">PRIMARY</text>
+      <text id="nika-label-suite" x="280" y="375" text-anchor="middle" font-size="8" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.4" letter-spacing="1.5">SUITE</text>
+      <circle id="nika-compass-circle" cx="360" cy="460" r="16" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/>
+      <text id="nika-compass-text" x="360" y="464" text-anchor="middle" font-size="10" font-family="Archivo,sans-serif" fill="#c9a96e" opacity="0.6">N</text>
+      <line id="nika-compass-north" x1="360" y1="449" x2="360" y2="444" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">Rreth Nesh</div>
+    <h2>E themeluar mbi <br/><em>vizion arkitektonik</em></h2>
+
+<p>
+  NIKA ARCHITECTURE STUDIO, nën drejtimin e <strong>Ing. dipl. ark. Nike Prela</strong>, është themeluar mbi bindjen se arkitektura nuk duhet të jetë vetëm përgjigje funksionale ndaj kërkesave të një projekti, por një proces i menduar mirë që lidhet ngushtë me mënyrën se si njerëzit jetojnë, punojnë, lëvizin, ndihen dhe ndërtojnë përditshmërinë e tyre.
+</p>
+
+<p>
+  Për ne, një ndërtesë apo hapësirë nuk përfundon te forma, fasada apo organizimi teknik. Ajo duhet të ketë qëndrueshmëri, karakter dhe qartësi hapësinore; të respektojë kontekstin ku vendoset dhe të mbetet e vlefshme në kohë.
+</p>
+
+<p>
+  Qasja jonë fillon me dëgjimin — të vendit, peizazhit, kushteve natyrore, funksionit të projektit dhe njerëzve që do ta përdorin atë hapësirë. Nga ky lexim i kujdesshëm lind një arkitekturë e balancuar, ku funksioni, estetika dhe identiteti bashkohen në një tërësi të qëndrueshme.
+</p>
+    <div class="stats-row">
+      <div><div class="stat-num" data-count="30" data-suffix="+">0</div><div class="stat-label">Vite përvojë</div></div>
+      <div><div class="stat-num" data-count="800" data-suffix="+">0</div><div class="stat-label">Projekte të përfunduara</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2>Na  <em>Kontaktoni</em></h2>
+  <div class="contact-items">
+    <div class="contact-item">
+      <div class="ci-label">Studio</div>
+      <div class="ci-val">
+        <a href="https://maps.app.goo.gl/qZ67y5KEwfSBMcUPA" target="_blank" rel="noopener" class="contact-link location-link">
+          <svg class="ci-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Rr "Yll Morina", Gjakovë, Kosovë</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Email</div>
+      <div class="ci-val">
+        <a href="mailto:nikaarchstudio@gmail.com" class="contact-link">
+          <svg class="ci-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>nikaarchstudio@gmail.com</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Phone</div>
+      <div class="ci-val"><a href="tel:+38343779100" class="phone-link"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6 6l1.94-1.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 14.92v2z"/></svg>+383 43 779 100</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Orari</div>
+      <div class="ci-val contact-schedule">
+        <svg class="ci-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V4"/><path d="M3 4h18"/><path d="M21 4v17"/><path d="M1 21h22"/><path d="M3 4l9 4.5V21H3z"/><circle cx="10" cy="13" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <span>Hëne – Premte<br/>09:00 – 17:00</span>
+      </div>
+      <div class="ci-val contact-schedule-extra">Shtune<br/>09:00 – 15:00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <img src="LOGO2.png" alt="Nika Architecture Studio" class="logo-foot" loading="lazy" decoding="async"/>
+  <p>© 2025 Nika Architecture Studio. All rights reserved.</p>
+  <p class="footer-location">Gjakovë · Kosovë</p>
+</footer>
+
+<script src="vendor/splide.min.js" defer></script>
+<script src="js/main.js?v=11" defer></script>
+<script src="js/hero-draw.js" defer></script>
+</body>
+</html>
