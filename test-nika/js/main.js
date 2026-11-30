@@ -57,6 +57,7 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
   var LOGO_CX = CX - 190, LOGO_CY = CY;
   var FL, FR, FT, FB, FM, LH;
   var A_CX0, A_CY0, S_CX0, S_CY0;
+  var introGathered = false;
 
   // ── Timeline (seconds) ──
   var TL = {
@@ -99,8 +100,11 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
       canvas.height = totalH * 2;
       canvas.style.width  = LS_M + 'px';
       canvas.style.height = totalH + 'px';
-      // Set transform explicitly so we don't depend on CSS media-query timing
-      canvas.style.transform = 'translate(-50%, -60%)';
+      // phones: the stacked letters start centred on the screen; once they come together the canvas
+      // glides so the finished logo + name sit in the middle of the screen (see introGather below)
+      var groupH = LS_M + 18 + 1 + 18 + 8 + (nameEl.offsetHeight || 48);
+      var finalTop = Math.round(vh / 2 - groupH / 2);
+      canvas.style.transform = introGathered ? 'translate(-50%, ' + (finalTop - vh / 2) + 'px)' : 'translate(-50%, -50%)';
 
       W = LS_M * 2; H = totalH * 2;
       CX = W / 2; CY = H / 2;
@@ -119,7 +123,7 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
 
       var scaleM = LS_M / LS;
       // Canvas top = 50vh − 60% of display height (matching translate(-50%,-60%))
-      var canvasTopPx  = vh / 2 - 0.6 * totalH;
+      var canvasTopPx  = finalTop;   // the name and divider belong to the finished, centred logo
       var logoBottomPx = canvasTopPx + FB * scaleM;
       var divGap = 18;
 
@@ -168,27 +172,8 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
 
   // Reposition text elements if viewport changes during intro (mobile browser
   // chrome appearing / disappearing, orientation change, etc.)
-  function onIntroResize(){
-    var mobile = window.innerWidth <= 600;
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
-    if(mobile){
-      var LS_M = 130, gap_M = 50;
-      var totalH = LS_M * 3 + gap_M * 2;
-      var canvasTopPx  = vh / 2 - 0.6 * totalH;
-      var logoBottomPx = canvasTopPx + LS_M * 2; // FB * scaleM = (LS*2) * 0.5 = LS*1 = LS_M*2
-      var divGap = 18;
-      divider.style.top = (logoBottomPx + divGap) + 'px';
-      nameEl.style.top  = (logoBottomPx + divGap + 1 + 18) + 'px';
-    } else {
-      var logoRightPx = vw / 2 - 275 + 425 * 0.5; // FR=425, scale=0.5
-      var logoCenterY = vh / 2;
-      divider.style.left = (logoRightPx + 28) + 'px';
-      divider.style.top  = logoCenterY + 'px';
-      nameEl.style.left  = (logoRightPx + 28 + 1 + 26) + 'px';
-      nameEl.style.top   = logoCenterY + 'px';
-    }
-  }
+  function onIntroResize(){ positionUI(); }   // one place computes the layout (keeps the logo centred)
+
   window.addEventListener('resize', onIntroResize);
 
   function draw(time){
@@ -270,6 +255,11 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
     if(!startTime) startTime = ts;
     var elapsed = (ts - startTime) / 1000;
     draw(elapsed);
+    if(!introGathered && elapsed >= TL.ams && window.innerWidth <= 600){   // the letters start to come together
+      introGathered = true;
+      canvas.style.transition = 'transform .6s cubic-bezier(.3,.7,.2,1)';
+      positionUI();
+    }
 
     if(elapsed >= TL.nt){
       divider.classList.add('visible');
