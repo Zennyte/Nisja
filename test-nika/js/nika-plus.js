@@ -71,6 +71,35 @@
   var range = ba.querySelector(".nk-ba-range");
   function set() { ba.style.setProperty("--pos", range.value + "%"); }
   range.addEventListener("input", set); set();
+
+  // switcher: a new pair crossfades in, then the line sweeps across to reveal it
+  var tabs = [].slice.call(document.querySelectorAll(".nk-ba-tab")); if (!tabs.length) return;
+  var before = ba.querySelector(".nk-ba-before"), ph = before.innerHTML, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches, raf = 0;
+  function sweep() {
+    cancelAnimationFrame(raf); if (reduced) { range.value = 50; set(); return; }
+    var t0 = performance.now(), D = 1100;
+    (function step(t) { var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);   // 92% → 50%, easing out
+      range.value = 92 - 42 * e; set(); if (k < 1) raf = requestAnimationFrame(step); })(t0);
+  }
+  function pick(tab, focus) {
+    if (tab.getAttribute("aria-selected") === "true") return;
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    if (focus) tab.focus();
+    var old = ba.querySelector(".nk-ba-after"), n = old.cloneNode(); n.classList.add("in");
+    n.src = tab.dataset.after; n.alt = tab.dataset.alt; n.loading = "eager";
+    old.after(n);
+    var b = tab.dataset.before;
+    before.innerHTML = b ? '<img src="' + b + '" alt="">' : ph;
+    function show() { requestAnimationFrame(function () { n.classList.remove("in"); }); setTimeout(function () { old.remove(); }, 650); sweep(); }
+    if (n.complete) show(); else { n.onload = show; n.onerror = show; }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pick(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
 })();
 
 /* ---------- Carousel viewer: a tap opens the full render, grown out of its card ---------- */

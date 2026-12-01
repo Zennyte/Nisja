@@ -159,3 +159,18 @@
 .nk-lb-prev { left: 16px; top: 50%; margin-top: -24px; }
 .nk-lb-next { right: 16px; top: 50%; margin-top: -24px; }
 @media (max-width: 700px) { .nk-lb-prev, .nk-lb-next { top: auto; bottom: 18px; margin: 0; } .nk-lb-cap { bottom: 84px; } }
+
+/* Para dhe pas: switcher between renovations */
+.nk-ba-after { transition: opacity .6s ease; } .nk-ba-after.in { opacity: 0; }
+.nk-ba-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.nk-ba-tab { position: relative; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; text-align: left; font: 400 11px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+.nk-ba-tab img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(1) brightness(.6); transition: filter .4s, transform .4s; }
+.nk-ba-tab span { display: block; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); margin-top: 10px; transition: color .3s, border-color .3s; }
+.nk-ba-tab:hover img { filter: grayscale(.4) brightness(.85); }
+.nk-ba-tab[aria-selected="true"] { color: var(--white); }
+.nk-ba-tab[aria-selected="true"] img { filter: none; }
+.nk-ba-tab[aria-selected="true"] span { border-top-color: var(--gold); }
+.nk-ba-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 700px) { .nk-ba-tabs { gap: 8px; } .nk-ba-tab { font-size: 9.5px; letter-spacing: .1em; } .nk-ba-tab span { padding-top: 8px; margin-top: 8px; } }
+@media (prefers-reduced-motion: reduce) { .nk-ba-after, .nk-ba-tab img { transition: none; } }
+@media (min-width: 901px) { .nk-ba { max-height: min(78vh, calc(100svh - 270px)); margin-inline: auto; } .nk-ba-tabs { grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; } }
