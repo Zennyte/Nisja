@@ -45,15 +45,6 @@
 
 })();
 
-/* ---------- Mbikëqyrje: each card eases in as it arrives (normal scrolling, nothing held) ---------- */
-(function () {
-  "use strict";
-  var cards = document.querySelectorAll(".sv2-card"); if (!cards.length) return;
-  if (!("IntersectionObserver" in window)) { [].forEach.call(cards, function (c) { c.classList.add("in"); }); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
-  [].forEach.call(cards, function (c) { io.observe(c); });
-})();
-
 /* ---------- Carousel hint: fades after the first drag or arrow tap ---------- */
 (function () {
   "use strict";
