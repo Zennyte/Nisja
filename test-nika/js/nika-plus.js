@@ -54,3 +54,21 @@
   root.addEventListener("pointerdown", gone, { once: true });
   ["spPrev", "spNext"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", gone, { once: true }); });
 })();
+
+/* ---------- Si punojmë: the gold line draws and the steps come in once the section is reached ---------- */
+(function () {
+  "use strict";
+  var list = document.querySelector(".nk-steps"); if (!list) return;
+  if (!("IntersectionObserver" in window)) { list.classList.add("in"); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { list.classList.add("in"); io.disconnect(); } }, { rootMargin: "0px 0px -20% 0px" });
+  io.observe(list);
+})();
+
+/* ---------- Para dhe pas: the slider moves the line ---------- */
+(function () {
+  "use strict";
+  var ba = document.getElementById("nkBa"); if (!ba) return;
+  var range = ba.querySelector(".nk-ba-range");
+  function set() { ba.style.setProperty("--pos", range.value + "%"); }
+  range.addEventListener("input", set); set();
+})();

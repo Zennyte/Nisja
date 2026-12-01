@@ -75,3 +75,60 @@
 @keyframes spNudge { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
 .sp-hint.gone { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .sp-hint svg { animation: none; } }
+
+/* ===== Si punojmë: five steps, a gold line through them ===== */
+.nk-proc, .nk-ba-sec { background: var(--black); }
+.nk-wrap { max-width: 1320px; margin: 0 auto; }
+.nk-h2 { font: 300 clamp(36px, 4.4vw, 66px)/1.02 var(--font-display); color: var(--white); margin: 6px 0 0; }
+.nk-h2 em { color: var(--gold); }
+.nk-intro { font: 300 16px/1.6 var(--font-body); color: var(--muted); margin: 14px 0 clamp(30px, 4vw, 54px); max-width: 46ch; }
+.nk-steps { list-style: none; margin: 0; padding: 26px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 1.6vw, 24px); position: relative; }
+.nk-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(201,169,110,.25); }
+.nk-steps::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.65,0,.25,1); }
+.nk-steps.in::after { transform: scaleX(1); }
+.nk-step { position: relative; display: grid; align-content: start; gap: 10px; opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.nk-step::before { content: ""; position: absolute; top: -30px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--black); border: 1px solid var(--gold); }
+.nk-steps.in .nk-step { opacity: 1; transform: none; }
+.nk-steps.in .nk-step::before { background: var(--gold); transition: background .4s; }
+.nk-steps .nk-step:nth-child(2), .nk-steps .nk-step:nth-child(2)::before { transition-delay: .25s; }
+.nk-steps .nk-step:nth-child(3), .nk-steps .nk-step:nth-child(3)::before { transition-delay: .5s; }
+.nk-steps .nk-step:nth-child(4), .nk-steps .nk-step:nth-child(4)::before { transition-delay: .75s; }
+.nk-steps .nk-step:nth-child(5), .nk-steps .nk-step:nth-child(5)::before { transition-delay: 1s; }
+.nk-step-fig { margin: 0 0 8px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--charcoal); }
+.nk-step-fig img, .nk-step-fig svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.nk-step:hover .nk-step-fig img { transform: scale(1.05); }
+.nk-step-n { font: 400 12px/1 var(--font-body); letter-spacing: .16em; color: var(--gold); }
+.nk-step h3 { font: 300 clamp(22px, 1.7vw, 27px)/1.12 var(--font-display); color: var(--white); margin: 0; }
+.nk-step p { font: 300 14px/1.6 var(--font-body); color: var(--muted); margin: 0; }
+@media (max-width: 900px) {
+  .nk-steps { grid-template-columns: 1fr; padding: 0 0 0 26px; gap: 34px; }
+  .nk-steps::before, .nk-steps::after { left: 4px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .nk-steps::after { transform: scaleY(0); transform-origin: top; }
+  .nk-steps.in::after { transform: scaleY(1); }
+  .nk-step::before { top: 2px; left: -26px; }
+  .nk-step-fig { aspect-ratio: 16 / 9; }
+}
+
+/* ===== Para dhe pas: drag the line to compare ===== */
+.nk-ba { position: relative; aspect-ratio: 16 / 9; max-height: 78vh; width: 100%; overflow: hidden; background: var(--charcoal); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.nk-ba-after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nk-ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.nk-ba-before img { width: 100%; height: 100%; object-fit: cover; }
+/* placeholder until the real "before" photo arrives */
+.nk-ba-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 20px;
+  background: repeating-linear-gradient(45deg, #171a22 0 14px, #13151c 14px 28px); border-right: 1px dashed rgba(201,169,110,.4); }
+.nk-ba-ph span { font: 300 clamp(30px, 4vw, 54px)/1 var(--font-display); color: var(--gold); }
+.nk-ba-ph p { font: 300 14px/1.5 var(--font-body); color: var(--muted); max-width: 24ch; margin: 0; }
+.nk-ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--white); box-shadow: 0 0 18px rgba(0,0,0,.5); pointer-events: none; }
+.nk-ba-knob { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(21,21,21,.75); border: 1.5px solid var(--white);
+  display: grid; place-items: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.nk-ba-knob svg { width: 22px; height: 22px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nk-ba-tag { position: absolute; top: 16px; padding: 7px 12px; background: rgba(21,21,21,.7); color: var(--white); font: 400 11px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; pointer-events: none; }
+.nk-ba-tag-l { left: 16px; } .nk-ba-tag-r { right: 16px; }
+/* the range input covers the picture: drag anywhere, or use the arrow keys */
+.nk-ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; }
+.nk-ba-range::-webkit-slider-thumb { -webkit-appearance: none; width: 56px; height: 100vh; }
+.nk-ba-range::-moz-range-thumb { width: 56px; height: 100vh; border: 0; background: transparent; }
+.nk-ba:focus-within .nk-ba-knob { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 900px) { .nk-ba { aspect-ratio: 4 / 3.4; } .nk-ba-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; } }
+@media (prefers-reduced-motion: reduce) { .nk-step, .nk-steps::after { transition: none; opacity: 1; transform: none; } }
