@@ -100,12 +100,14 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
       canvas.height = totalH * 2;
       canvas.style.width  = LS_M + 'px';
       canvas.style.height = totalH + 'px';
-      // phones: the stacked letters start centred on the screen; once they come together the canvas
-      // glides so the finished logo + name sit in the middle of the screen (see introGather below)
-      var groupH = LS_M + 18 + 1 + 18 + 8 + (nameEl.offsetHeight || 48);
-      var finalTop = Math.round(vh / 2 - groupH / 2);
-      canvas.style.transform = introGathered ? 'translate(-50%, ' + (finalTop - vh / 2) + 'px)' : 'translate(-50%, -50%)';
-
+      // phones: everything is placed in px from the top of the overlay itself (not 50% / innerHeight, which can
+      // disagree on iPhone while Safari's bars move), so the logo and the name always share one axis.
+      // The stacked letters start centred; once they come together the canvas glides so logo + name sit mid-screen.
+      var ovH = overlay.clientHeight || vh;
+      var groupH = LS_M + 18 + 1 + 18 + (nameEl.offsetHeight || 48);
+      var finalTop = Math.round(ovH / 2 - groupH / 2);
+      canvas.style.top = '0px';
+      canvas.style.transform = 'translate(-50%, ' + (introGathered ? finalTop : Math.round((ovH - totalH) / 2)) + 'px)';
       W = LS_M * 2; H = totalH * 2;
       CX = W / 2; CY = H / 2;
       LS = LS_M * 2;
@@ -131,9 +133,11 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
       divider.style.top       = (logoBottomPx + divGap) + 'px';
       divider.style.transform = 'translateX(-50%)';
 
-      nameEl.style.left      = '50%';
+      // full-width box with centred text: its centre is the screen's centre whatever the name's width
+      nameEl.style.left      = '0';
+      nameEl.style.width     = '100%';
       nameEl.style.top       = (logoBottomPx + divGap + 1 + 18) + 'px';
-      nameEl.style.transform = 'translateX(-50%) translateY(8px)';
+      nameEl.style.transform = nameEl.classList.contains('visible') ? 'none' : 'translateY(8px)';
 
     } else {
       canvas.width  = 1100;
@@ -142,6 +146,7 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
       canvas.style.height = '130px';
       // Set transform explicitly so we don't depend on CSS timing
       canvas.style.transform = 'translate(-50%, -50%)';
+      canvas.style.top = ''; nameEl.style.width = '';
 
       W = 1100; H = 260;
       CX = W/2; CY = H/2;
@@ -175,6 +180,7 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
   function onIntroResize(){ positionUI(); }   // one place computes the layout (keeps the logo centred)
 
   window.addEventListener('resize', onIntroResize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (!overlay.classList.contains('hidden')) positionUI(); });
 
   function draw(time){
     ctx.clearRect(0,0,W,H);
@@ -261,9 +267,10 @@ window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrol
       positionUI();
     }
 
-    if(elapsed >= TL.nt){
+    if(elapsed >= TL.nt && !nameEl.classList.contains('visible')){
       divider.classList.add('visible');
       nameEl.classList.add('visible');
+      if(window.innerWidth <= 600) nameEl.style.transform = 'none';   // the inline start offset would otherwise win over the CSS
     }
 
     if(elapsed < TL.done){

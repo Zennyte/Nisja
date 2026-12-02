@@ -140,8 +140,10 @@ body.intro-finished nav {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
-  .intro-n1 { font-size: 1.8rem; letter-spacing: 0.18em; }
-  .intro-n2 { font-size: 0.55rem; }
+  /* letter-spacing also adds space after the last letter, which pushes centred text left: balance it on the left */
+  .intro-n1 { font-size: 1.8rem; letter-spacing: 0.18em; padding-left: 0.18em; }
+  .intro-n2 { font-size: 0.55rem; padding-left: 0.38em; }
+  .intro-name { transition: opacity 0.85s ease, transform 0.85s ease; }
 }
 
 /* ══════════════════════════════
