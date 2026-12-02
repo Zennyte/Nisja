@@ -68,13 +68,27 @@
 @supports (overflow: clip) { #projects { overflow: clip; } }
 
 
-/* ===== Carousel: a small "Shtyje" swipe hint under the pictures, gone after the first drag or arrow tap ===== */
-.sp-hint { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 0; color: var(--gold);
-  font: 400 12px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; transition: opacity .6s; }
-.sp-hint svg { width: 40px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; animation: spNudge 2.2s ease-in-out infinite; }
-@keyframes spNudge { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
-.sp-hint.gone { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .sp-hint svg { animation: none; } }
+/* ===== Carousel hints =====
+   "Shtyje": a dot swipes along a short track under the pictures; it goes after the first real sideways swipe or arrow tap.
+   Tip on top: "click a photo to see it full", shown once when the carousel comes into view, then fades by itself. */
+.sp-hint { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px 0 0; color: var(--gold);
+  font: 500 12px/1 var(--font-body); letter-spacing: .24em; text-transform: uppercase; transition: opacity .6s, transform .6s; }
+.sp-hint-track { position: relative; width: 46px; height: 2px; border-radius: 2px; background: rgba(201,169,110,.28); }
+.sp-hint-track i { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,169,110,.18); animation: spSwipe 2.4s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes spSwipe { 0% { left: 100%; opacity: 0; } 12% { opacity: 1; } 55% { left: 0; opacity: 1; } 70%, 100% { left: 0; opacity: 0; } }
+.sp-hint.gone { opacity: 0; transform: translateY(4px); }
+
+.sp-tip { position: absolute; left: 50%; top: clamp(6px, 1.6vw, 18px); z-index: 6; margin: 0; display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 16px 9px 12px; border-radius: 99px; background: rgba(13,13,13,.72); border: 1px solid rgba(201,169,110,.35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #f2ede4; font: 400 13px/1 var(--font-body); letter-spacing: .02em; white-space: nowrap;
+  pointer-events: none; opacity: 0; transform: translate(-50%, -8px); transition: opacity .7s ease, transform .7s ease; }
+.sp-tip svg { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sp-tip.show { opacity: 1; transform: translate(-50%, 0); }
+.sp-tip.show svg { animation: spTipPulse 1.4s ease-in-out 2; }
+@keyframes spTipPulse { 50% { transform: scale(1.22); } }
+@media (max-width: 700px) { .sp-tip { font-size: 12px; padding: 8px 14px 8px 10px; } }
+@media (prefers-reduced-motion: reduce) { .sp-hint-track i { animation: none; left: 50%; } .sp-tip, .sp-hint { transition: opacity .3s; } .sp-tip.show svg { animation: none; } }
 
 /* ===== Si punojmë: five steps, a gold line through them ===== */
 .nk-proc, .nk-ba-sec { background: var(--black); }

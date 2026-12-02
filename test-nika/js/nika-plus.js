@@ -50,9 +50,34 @@
   "use strict";
   var hint = document.getElementById("spHint"), root = document.getElementById("projectsSplide");
   if (!hint || !root) return;
-  function gone() { hint.classList.add("gone"); }
-  root.addEventListener("pointerdown", gone, { once: true });
-  ["spPrev", "spNext"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", gone, { once: true }); });
+  var done = false;
+  function gone() { if (done) return; done = true; hint.classList.add("gone"); }
+  // only a real sideways swipe counts: scrolling the page over the carousel on a phone must leave the hint in place
+  var sx = 0, sy = 0, down = false;
+  root.addEventListener("pointerdown", function (e) { down = true; sx = e.clientX; sy = e.clientY; }, { passive: true });
+  window.addEventListener("pointermove", function (e) {
+    if (!down) return; var dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy);
+    if (dx > 30 && dx > dy * 1.5) gone();
+  }, { passive: true });
+  window.addEventListener("pointerup", function () { down = false; }, { passive: true });
+  window.addEventListener("pointercancel", function () { down = false; }, { passive: true });
+  ["spPrev", "spNext"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", gone); });
+  root.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") gone(); });
+
+  // the "see it full" tip: once, when the carousel is half in view; fades after ~3.2 s, or at once if a photo is opened
+  var tip = document.getElementById("spTip");
+  if (tip && "IntersectionObserver" in window) {
+    if (window.matchMedia("(hover: none)").matches) tip.querySelector(".sp-tip-t").textContent = "Prek një foto për ta parë të plotë";
+    var timer = 0;
+    function hideTip() { clearTimeout(timer); tip.classList.remove("show"); }
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      setTimeout(function () { tip.classList.add("show"); timer = setTimeout(hideTip, 3200); }, 350);
+    }, { threshold: 0.5 });
+    io.observe(root);
+    root.addEventListener("click", hideTip);
+  }
 })();
 
 /* ---------- Si punojmë: the gold line draws and the steps come in once the section is reached ---------- */
