@@ -79,16 +79,21 @@
 @keyframes spSwipe { 0% { left: 100%; opacity: 0; } 12% { opacity: 1; } 55% { left: 0; opacity: 1; } 70%, 100% { left: 0; opacity: 0; } }
 .sp-hint.gone { opacity: 0; transform: translateY(4px); }
 
-.sp-tip { position: absolute; left: 50%; top: clamp(6px, 1.6vw, 18px); z-index: 6; margin: 0; display: inline-flex; align-items: center; gap: 10px;
-  padding: 9px 16px 9px 12px; border-radius: 99px; background: rgba(13,13,13,.72); border: 1px solid rgba(201,169,110,.35);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #f2ede4; font: 400 13px/1 var(--font-body); letter-spacing: .02em; white-space: nowrap;
-  pointer-events: none; opacity: 0; transform: translate(-50%, -8px); transition: opacity .7s ease, transform .7s ease; }
-.sp-tip svg { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sp-tip.show { opacity: 1; transform: translate(-50%, 0); }
-.sp-tip.show svg { animation: spTipPulse 1.4s ease-in-out 2; }
-@keyframes spTipPulse { 50% { transform: scale(1.22); } }
-@media (max-width: 700px) { .sp-tip { font-size: 12px; padding: 8px 14px 8px 10px; } }
-@media (prefers-reduced-motion: reduce) { .sp-hint-track i { animation: none; left: 50%; } .sp-tip, .sp-hint { transition: opacity .3s; } .sp-tip.show svg { animation: none; } }
+.sp-tip { position: absolute; left: 50%; top: var(--tip-y, 46%); z-index: 6; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 22px 26px 18px; border-radius: 18px; background: rgba(10,10,10,.62); border: 1px solid rgba(201,169,110,.45);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #f6f1e8; font: 400 15px/1.35 var(--font-body); letter-spacing: .02em;
+  text-align: center; max-width: min(78vw, 280px); box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.86); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.sp-tip-ic { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(201,169,110,.16); }
+.sp-tip-ic svg { width: 24px; height: 24px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sp-tip-ic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; }
+.sp-tip.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.sp-tip.show .sp-tip-ic::after { animation: spTipRing 1.3s ease-out .35s 3; }
+.sp-tip.show .sp-tip-ic svg { animation: spTipTap 1.3s ease-in-out .35s 3; }
+@keyframes spTipRing { 0% { transform: scale(.8); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes spTipTap { 0%, 100% { transform: scale(1); } 25% { transform: scale(.82); } }
+@media (max-width: 700px) { .sp-tip { font-size: 14px; padding: 18px 20px 15px; gap: 11px; } .sp-tip-ic { width: 46px; height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .sp-hint-track i { animation: none; left: 50%; } .sp-tip, .sp-hint { transition: opacity .3s; } .sp-tip.show .sp-tip-ic::after, .sp-tip.show .sp-tip-ic svg { animation: none; } }
 
 /* ===== Si punojmë: five steps, a gold line through them ===== */
 .nk-proc, .nk-ba-sec { background: var(--black); }

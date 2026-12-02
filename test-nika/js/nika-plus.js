@@ -67,13 +67,18 @@
   // the "see it full" tip: once, when the carousel is half in view; fades after ~3.2 s, or at once if a photo is opened
   var tip = document.getElementById("spTip");
   if (tip && "IntersectionObserver" in window) {
-    if (window.matchMedia("(hover: none)").matches) tip.querySelector(".sp-tip-t").textContent = "Prek një foto për ta parë të plotë";
+    // sit on the centre of the front card, wherever the carousel lands on this screen
+    function place() {
+      var wrap = tip.parentNode.getBoundingClientRect(), cards = root.querySelectorAll(".sp-card"), best = null, bd = 1e9;
+      for (var k = 0; k < cards.length; k++) { var r = cards[k].getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - innerWidth / 2); if (r.width && d < bd) { bd = d; best = r; } }
+      if (best) tip.style.setProperty("--tip-y", (best.top + best.height * 0.45 - wrap.top) + "px");
+    }
     var timer = 0;
     function hideTip() { clearTimeout(timer); tip.classList.remove("show"); }
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      setTimeout(function () { tip.classList.add("show"); timer = setTimeout(hideTip, 3200); }, 350);
+      setTimeout(function () { place(); tip.classList.add("show"); timer = setTimeout(hideTip, 3600); }, 350);
     }, { threshold: 0.5 });
     io.observe(root);
     root.addEventListener("click", hideTip);
