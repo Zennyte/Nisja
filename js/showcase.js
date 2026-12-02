@@ -136,9 +136,10 @@
   Array.prototype.forEach.call(document.querySelectorAll(".sc-roll"), function (a) {
     var t = a.textContent;
     a.innerHTML = "";
-    var s1 = document.createElement("span"), s2 = document.createElement("span");
+    var box = document.createElement("span"), s1 = document.createElement("span"), s2 = document.createElement("span");
+    box.className = "sc-roll-in";
     s1.textContent = t; s2.textContent = t; s2.setAttribute("aria-hidden", "true");
-    a.appendChild(s1); a.appendChild(s2);
+    box.appendChild(s1); box.appendChild(s2); a.appendChild(box);
   });
 
   var progress = document.querySelector(".scroll-progress");
