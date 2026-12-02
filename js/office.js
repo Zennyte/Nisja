@@ -80,7 +80,7 @@
     if (Math.abs(mx - sx) > 0.001 || Math.abs(my - sy) > 0.001) raf = requestAnimationFrame(tick);
   }
   function want() { if (!raf && active) raf = requestAnimationFrame(tick); }
-  window.addEventListener("pointermove", function (e) { mx = e.clientX / vw - 0.5; my = e.clientY / vh - 0.5; want(); }, { passive: true });
+  window.addEventListener("pointermove", function (e) { if (!active) return; mx = e.clientX / vw - 0.5; my = e.clientY / vh - 0.5; want(); }, { passive: true });
 
   /* ---------- one gesture plays the dive; the page stays locked while the desk shows ----------
      Mobile browsers start scrolling natively before a script can react, so the dive is not tied to the
@@ -88,6 +88,7 @@
      One scroll or swipe back up at the very top plays it in reverse. */
   var mode = (window.scrollY > 10 || location.hash.length > 1) ? "site" : "intro"   // arriving on a section link (/#contact…) skips the intro
    , state = { p: mode === "site" ? 1 : 0 }, tween = null, touchY = null;
+  if (mode === "site") { active = false; wrap.classList.add("is-done"); }   // landed mid-page: the desk is never drawn, so it costs nothing
   function lenis() { return window.NisjaShowcase && window.NisjaShowcase.lenis; }
   function lock(on) {
     root.classList.toggle("zy-lock", on); window.__nisjaPaused = on; root.classList.toggle("zy-cover", on);

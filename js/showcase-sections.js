@@ -23,27 +23,43 @@
     (function dotField() {
       var canvas = hero && hero.querySelector(".hero-field");
       if (!canvas) return;
-      var ctx = canvas.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var dots = [], w = 0, h = 0, gap = 30, mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 }, visible = false, raf = null, t = 0;
+      var ctx = canvas.getContext("2d"), dpr = 1;   // the dots are 2px: a retina-sized canvas would cost 4x the pixels for no visible gain
+      var dots = [], w = 0, h = 0, gap = 30, mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 }, visible = false, raf = null, t = 0, last = 0;
+      var BUCKETS = 6, base = [];
+      for (var bi = 0; bi < BUCKETS; bi++) base.push("rgba(" + FG[0] + "," + FG[1] + "," + FG[2] + "," + (0.08 + (bi / (BUCKETS - 1)) * 0.08).toFixed(3) + ")");
       function build() {
         w = hero.clientWidth; h = hero.clientHeight;
         canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         dots = [];
         for (var y = gap / 2; y < h; y += gap) for (var x = gap / 2; x < w; x += gap) dots.push({ x: x, y: y });
       }
-      function draw() {
+      function draw(now) {
+        raf = visible && !reduce ? requestAnimationFrame(draw) : null;
+        var near = mouse.tx > -999 || mouse.x > -999;
+        if (now && !near && now - last < 48) return;              // only the slow, faint wave is moving: ~20 fps is plenty
+        last = now || 0;
         ctx.clearRect(0, 0, w, h);
-        mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12; t += 0.012;
+        mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12; t += near ? 0.012 : 0.036;
+        if (mouse.tx < -999 && mouse.x < -500) mouse.x = mouse.y = -9999;
+        var paths = [], hot = [];
+        for (var b = 0; b < BUCKETS; b++) paths.push([]);
         for (var i = 0; i < dots.length; i++) {
           var d = dots[i], dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy);
           var force = Math.max(0, 1 - dist / 180), wave = (Math.sin(d.x * 0.012 + t) + Math.cos(d.y * 0.015 + t * 0.8)) * 0.5;
-          var px = d.x + (dist > 0 ? dx / dist : 0) * force * 18, py = d.y + (dist > 0 ? dy / dist : 0) * force * 18;
-          ctx.fillStyle = force > 0.02
-            ? "rgba(" + AC[0] + "," + Math.round(AC[1] + (1 - force) * 80) + "," + Math.round(AC[2] + (1 - force) * 120) + "," + (0.25 + force * 0.75) + ")"
-            : "rgba(" + FG[0] + "," + FG[1] + "," + FG[2] + "," + (0.08 + (wave + 1) * 0.04) + ")";
-          ctx.beginPath(); ctx.arc(px, py, Math.max(0.6, 1 + force * 1.8 + wave * 0.25), 0, 6.283); ctx.fill();
+          if (force > 0.02) { var q = dist || 1; hot.push(d.x + dx / q * force * 18, d.y + dy / q * force * 18, force, wave); }
+          else paths[Math.min(BUCKETS - 1, Math.max(0, Math.round((wave + 1) / 2 * (BUCKETS - 1))))].push(d.x, d.y, Math.max(0.6, 1 + wave * 0.25));
         }
-        raf = visible && !reduce ? requestAnimationFrame(draw) : null;
+        for (b = 0; b < BUCKETS; b++) {                              // one fill per brightness level instead of one per dot
+          var a = paths[b]; if (!a.length) continue;
+          ctx.fillStyle = base[b]; ctx.beginPath();
+          for (var k = 0; k < a.length; k += 3) ctx.rect(a[k] - a[k + 2], a[k + 1] - a[k + 2], a[k + 2] * 2, a[k + 2] * 2);
+          ctx.fill();
+        }
+        for (k = 0; k < hot.length; k += 4) {                        // the few dots near the cursor keep their round, coloured look
+          var f = hot[k + 2];
+          ctx.fillStyle = "rgba(" + AC[0] + "," + Math.round(AC[1] + (1 - f) * 80) + "," + Math.round(AC[2] + (1 - f) * 120) + "," + (0.25 + f * 0.75) + ")";
+          ctx.beginPath(); ctx.arc(hot[k], hot[k + 1], 1 + f * 1.8 + hot[k + 3] * 0.25, 0, 6.283); ctx.fill();
+        }
       }
       build(); draw();
       window.addEventListener("resize", function () { build(); if (!raf) draw(); });
@@ -211,7 +227,6 @@
         var n = Math.random() < 0.3 ? 2 : 1;
         s.span.textContent += tk.s.substr(s.ch, n); s.ch += n;
         if (s.ch >= tk.s.length) { s.token++; s.ch = 0; s.span = null; }
-        scroller.scrollTop = scroller.scrollHeight;
         later(step, 16 + Math.random() * 30);
       }
       function resume() { if (running && visible && st) step(); }
