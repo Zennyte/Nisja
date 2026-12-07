@@ -1,0 +1,83 @@
+/* Zennyte's Barbershop: old-school barber shop meets the game's brown-and-gold chat box */
+:root { --ink: #1b130c; --wood: #2a1d12; --panel: #3b2a1a; --gold: #f2c14e; --cream: #f4ead8; --red: #c8102e; --blue: #1d4ed8; --muted: #c9b89b; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--cream); font: 17px/1.55 Georgia, "Times New Roman", serif; }
+a { color: var(--gold); }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { margin: 0; line-height: 1.05; }
+h2 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: .5em 0 1.6em; }
+section { max-width: 1080px; margin: 0 auto; padding: 72px 20px; }
+
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px;
+  background: rgba(27,19,12,.92); border-bottom: 1px solid #4a3622; backdrop-filter: blur(6px); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; font-weight: 700; font-size: 18px; }
+.top nav { display: flex; gap: 18px; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--gold); }
+@media (max-width: 640px) { .top nav { display: none; } }
+
+/* the barber pole: stripes that climb forever */
+.pole { width: 14px; height: 30px; border-radius: 7px; border: 2px solid #d9c9a7; overflow: hidden;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 6px, #fff 6px 12px, var(--blue) 12px 18px, #fff 18px 24px);
+  background-size: 100% 34px; animation: climb 1.4s linear infinite; }
+@keyframes climb { to { background-position: 0 -34px; } }
+
+.hero { text-align: center; padding-top: 90px; }
+.est { text-transform: uppercase; letter-spacing: .3em; font-size: 12px; color: var(--muted); margin: 0; }
+.hero h1 { font-size: clamp(6rem, 24vw, 15rem); color: var(--gold); text-shadow: 4px 4px 0 #000; font-weight: 700; margin: 8px 0 0; }
+.hero h1 span { display: inline-block; }
+.lede { max-width: 34ch; margin: 10px auto 26px; font-size: 20px; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { font: 700 16px/1 Georgia, serif; padding: 15px 26px; border-radius: 999px; border: 2px solid var(--gold); background: var(--gold); color: var(--ink); cursor: pointer; text-decoration: none; }
+.btn:hover { background: #ffd56e; }
+.btn.ghost { background: transparent; color: var(--gold); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.toast { min-height: 1.6em; margin: 16px auto 0; color: #ffe08a; font-style: italic; opacity: 0; transition: opacity .3s; }
+.toast.on { opacity: 1; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 820px; margin: 46px auto 0; }
+.stats div { background: var(--panel); border: 1px solid #5a432b; border-radius: 14px; padding: 16px; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { margin: 6px 0 0; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+
+/* the menu board */
+.menu ul { list-style: none; padding: 28px; margin: 0; background: var(--wood); border: 6px double #6b4f31; border-radius: 10px; }
+.menu li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px dashed #5a432b; }
+.menu li:last-child { border: 0; }
+.menu b { font-size: 21px; }
+.menu i { border-bottom: 2px dotted #7d6243; transform: translateY(-5px); }
+.menu span { color: var(--gold); font-weight: 700; }
+.menu small { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+.menu .sig b { color: var(--gold); }
+
+/* appointment book */
+.book { list-style: none; padding: 0; margin: 0; display: grid; gap: 34px; }
+.book li { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; align-items: center; background: var(--panel); border: 1px solid #5a432b; border-radius: 16px; padding: 16px; }
+.book li:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+.book li:nth-child(even) figure { order: 2; }
+.book figure { margin: 0; border-radius: 10px; overflow: hidden; border: 3px solid #000; }
+.book time { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.book h3 { font-size: 28px; margin: 6px 0 12px; }
+.book q { display: block; font-size: 20px; color: #ff6f61; font-style: italic; quotes: "\201C" "\201D"; }
+.book .who { color: var(--muted); margin: 10px 0 0; }
+.book .who b { color: var(--gold); }
+.book .star { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 20px 50px -20px rgba(242,193,78,.45); }
+@media (max-width: 760px) { .book li, .book li:nth-child(even) { grid-template-columns: 1fr; } .book li:nth-child(even) figure { order: 0; } }
+
+/* reviews: cyan like private messages in the chat box */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.cards blockquote { margin: 0; padding: 20px; background: #000; border: 1px solid #333; border-radius: 12px; font-family: "Courier New", monospace; }
+.cards p { margin: 0; color: #5ee3ff; font-size: 20px; }
+.cards footer { margin-top: 10px; color: #9a9a9a; font-size: 13px; }
+
+.owner { display: grid; grid-template-columns: 340px 1fr; gap: 34px; align-items: center; }
+.owner img { border-radius: 16px; border: 4px solid var(--gold); transform: rotate(-2deg); }
+.owner .offer { font-size: 20px; }
+.owner .offer b { color: var(--gold); }
+@media (max-width: 760px) { .owner { grid-template-columns: 1fr; } .owner img { max-width: 300px; margin: 0 auto; } }
+
+.foot { text-align: center; padding: 40px 20px 60px; border-top: 1px solid #4a3622; color: var(--muted); }
+.foot .small { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .pole { animation: none; } html { scroll-behavior: auto; } }
